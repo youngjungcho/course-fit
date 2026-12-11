@@ -92,6 +92,7 @@
   node marketing/insta/intro.js       쉼,표 소개 카드뉴스 (지역·장소 수가 바뀌면 다시 만들기)
   node marketing/insta/compare.js gyeongju car hwangnidan    같은 곳, 다른 사람 (강아지·아기·휠체어·혼자 코스 비교)
   (순서: 지역 id, 이동, 출발지 id, [누구랑 목록 dog,kid,wheel,solo])
+  node marketing/insta/quiz.js jeonju     이러면 헛걸음해요 O·X 퀴즈 (지금은 전주만 문제가 있어요)
 
 카드뉴스가 하지 않는 일
   · 인스타에 직접 올리기, 다른 계정에 메시지 보내기
