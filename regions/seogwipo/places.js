@@ -21,7 +21,7 @@ const PLACES = [
   {
     id: "jungmun-beach", name: "중문색달해수욕장", type: "공원",
     desc: "제주의 바다와 여유를 담은 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.24417, lng: 126.40557,
     dog: true, stroller: true, stepFree: true, solo: null,
     station: "롯데호텔 정류장 걸어서 8분", bikeRack: null, evChargerMin: 5, parking: true,
@@ -380,7 +380,7 @@ const PLACES = [
   {
     id: "soodoori", name: "중문수두리보말칼국수", type: "식당",
     desc: "수제 보말칼국수",
-    stayMin: 50, cost: 12000, open: "08:00", close: "16:00", closedDays: ["화"],
+    stayMin: 40, cost: 12000, open: "08:00", close: "16:00", closedDays: ["화"],
     dogReview: true,
     lat: 33.25158, lng: 126.42500,
     dog: false, stroller: null, stepFree: true, solo: null,
@@ -416,7 +416,7 @@ const PLACES = [
   {
     id: "gangjeong-haenyeo", name: "강정해녀의집", type: "식당",
     desc: "성게칼국수와 해물",
-    stayMin: 50, cost: 10000, open: "10:00", close: "20:00", closedDays: ["월"],
+    stayMin: 40, cost: 10000, open: "10:00", close: "20:00", closedDays: ["월"],
     breaks: [["15:00","17:00"]],
     lat: 33.22756, lng: 126.47482,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -477,7 +477,7 @@ const PLACES = [
   {
     id: "eomeong-ttukbaegi", name: "어멍뚝배기 자구리점", type: "식당",
     desc: "해물뚝배기와 전복톳 돌솥밥",
-    stayMin: 50, cost: 16000, open: "10:00", close: "15:00", closedDays: ["일"],
+    stayMin: 60, cost: 16000, open: "10:00", close: "15:00", closedDays: ["일"],
     lastOrder: "14:00",
     lat: 33.24185, lng: 126.56502,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -610,7 +610,7 @@ const PLACES = [
   {
     id: "seopseom-jigi", name: "섶섬지기", type: "카페",
     desc: "바다 품은 소박한 카페",
-    stayMin: 50, cost: null, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: null, open: "09:00", close: "22:00", closedDays: [],
     lat: 33.23701, lng: 126.59581,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "도영슈퍼앞 정류장 걸어서 13분", bikeRack: null, evChargerMin: 9, parking: null,
@@ -621,7 +621,7 @@ const PLACES = [
   {
     id: "baekju-sanbo", name: "백주산보", type: "카페",
     desc: "영화와 커피가 있는 북카페",
-    stayMin: 40, cost: 6000, open: "09:00", close: "15:00", closedDays: ["월","화"],
+    stayMin: 60, cost: 6000, open: "09:00", close: "15:00", closedDays: ["월","화"],
     lat: 33.24396, lng: 126.59470,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "장안그랜드빌라 정류장 걸어서 1분", bikeRack: null, evChargerMin: 4, parking: true,

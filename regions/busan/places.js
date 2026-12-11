@@ -23,7 +23,7 @@ const PLACES = [
   {
     id: "haeundae-beach", name: "해운대해수욕장", type: "공원",
     desc: "도심과 맞닿은 넓은 백사장",
-    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     strollerReview: true,
     zone: "east",
     lat: 35.15908, lng: 129.16028,
@@ -37,7 +37,7 @@ const PLACES = [
   {
     id: "gwangalli-beach", name: "광안리해수욕장", type: "공원",
     desc: "광안대교가 보이는 해변",
-    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     strollerReview: true,
     zone: "gwangan",
     lat: 35.15319, lng: 129.11898,
@@ -51,7 +51,7 @@ const PLACES = [
   {
     id: "songjeong-beach", name: "송정해수욕장", type: "공원",
     desc: "서핑으로 유명한 잔잔한 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     zone: "east",
     lat: 35.17873, lng: 129.19972,
     dogRule: "목줄 필수",
@@ -64,7 +64,7 @@ const PLACES = [
   {
     id: "songdo-beach", name: "송도해수욕장", type: "공원",
     desc: "케이블카가 지나는 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     zone: "nampo",
     lat: 35.07389, lng: 129.01643,
     dogRule: "목줄 필수",
@@ -77,7 +77,7 @@ const PLACES = [
   {
     id: "dadaepo-beach", name: "다대포해수욕장", type: "공원",
     desc: "황금빛 노을 명소",
-    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     zone: "nampo",
     lat: 35.04625, lng: 128.96315,
     dogRule: "목줄 필수",
@@ -293,7 +293,7 @@ const PLACES = [
   {
     id: "cheongsapo", name: "청사포다릿돌전망대", type: "공원",
     desc: "바다 위 투명 전망대",
-    stayMin: 40, cost: 0, open: "09:10", close: "20:50", closedDays: [],
+    stayMin: 30, cost: 0, open: "09:10", close: "20:50", closedDays: [],
     zone: "east",
     lat: 35.16331, lng: 129.19538,
     dog: null, stroller: true, stepFree: true, solo: null,
@@ -504,7 +504,7 @@ const PLACES = [
   {
     id: "x-the-sky", name: "부산엑스더스카이", type: "볼거리",
     desc: "해운대 초고층 전망대",
-    stayMin: 60, cost: 29000, open: "10:00", close: "21:00", closedDays: [],
+    stayMin: 20, cost: 29000, open: "10:00", close: "21:00", closedDays: [],
     indoor: true,
     zone: "east",
     lat: 35.16134, lng: 129.16801,
@@ -622,7 +622,7 @@ const PLACES = [
   {
     id: "jagalchi", name: "자갈치시장", type: "쇼핑",
     desc: "바다 내음 나는 수산시장",
-    stayMin: 50, cost: 0, open: "05:00", close: "22:00", closedDays: ["화"],
+    stayMin: 60, cost: 0, open: "05:00", close: "22:00", closedDays: ["화"],
     indoor: true,
     zone: "nampo",
     lat: 35.09661, lng: 129.03058,
@@ -647,7 +647,7 @@ const PLACES = [
   {
     id: "bupyeong-market", name: "부평깡통시장", type: "쇼핑",
     desc: "먹거리 많은 시장",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
     zone: "nampo",
     lat: 35.10156, lng: 129.02602,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -659,7 +659,7 @@ const PLACES = [
   {
     id: "haeundae-market", name: "해운대전통시장", type: "쇼핑",
     desc: "해운대 먹거리 골목",
-    stayMin: 40, cost: 0, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "09:00", close: "22:00", closedDays: [],
     dogRule: "붐빌 땐 안고 다니기",
     dogReview: true,
     zone: "east",
@@ -685,7 +685,7 @@ const PLACES = [
   {
     id: "gijang-market", name: "기장시장", type: "쇼핑",
     desc: "대게와 미역의 시장",
-    stayMin: 40, cost: 0, open: "07:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "07:00", close: "22:00", closedDays: [],
     zone: "east",
     lat: 35.24357, lng: 129.21524,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -792,7 +792,7 @@ const PLACES = [
   {
     id: "ssangdungi", name: "쌍둥이돼지국밥 대연점", type: "식당",
     desc: "부드러운 수육 국밥",
-    stayMin: 40, cost: 9000, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 70, cost: 9000, open: "09:00", close: "22:00", closedDays: [],
     closedHolidays: ["설연휴","추석연휴"],
     zone: "gwangan",
     lat: 35.13364, lng: 129.09214,
@@ -870,7 +870,7 @@ const PLACES = [
   {
     id: "pyeongsanok", name: "평산옥", type: "식당",
     desc: "100년 전통 수육",
-    stayMin: 40, cost: 11000, open: "11:00", close: "20:00", closedDays: ["일"],
+    stayMin: 70, cost: 11000, open: "11:00", close: "20:00", closedDays: ["일"],
     breaks: [["15:00","16:30"]],
     zone: "nampo",
     lat: 35.11429, lng: 129.03710,
@@ -938,7 +938,7 @@ const PLACES = [
   {
     id: "watda", name: "왔다식당", type: "식당",
     desc: "스지 된장전골",
-    stayMin: 50, cost: 15000, open: "08:30", close: "14:30", closedDays: ["일"],
+    stayMin: 70, cost: 15000, open: "08:30", close: "14:30", closedDays: ["일"],
     zone: "nampo",
     lat: 35.09406, lng: 129.05634,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -950,7 +950,7 @@ const PLACES = [
   {
     id: "gonpo", name: "곤포횟집", type: "식당",
     desc: "송도 바다 앞 물회",
-    stayMin: 50, cost: 22000, open: "11:00", close: "20:00", closedDays: ["월"],
+    stayMin: 70, cost: 22000, open: "11:00", close: "20:00", closedDays: ["월"],
     zone: "nampo",
     lat: 35.07082, lng: 129.01841,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -1055,7 +1055,7 @@ const PLACES = [
   {
     id: "momos-main", name: "모모스커피 부산본점", type: "카페",
     desc: "대나무 정원 스페셜티",
-    stayMin: 50, cost: 6500, open: "07:30", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 6500, open: "07:30", close: "18:00", closedDays: [],
     zone: "seomyeon",
     lat: 35.21934, lng: 129.08638,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -1116,7 +1116,7 @@ const PLACES = [
   {
     id: "cafe385", name: "카페385", type: "카페",
     desc: "바다 보는 연탄빵 카페",
-    stayMin: 50, cost: 5800, open: "10:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 5800, open: "10:00", close: "22:00", closedDays: [],
     strollerReview: true,
     zone: "nampo",
     lat: 35.08429, lng: 129.07629,
@@ -1143,7 +1143,7 @@ const PLACES = [
   {
     id: "ogu", name: "오구카페", type: "카페",
     desc: "바다와 다리 로스터리",
-    stayMin: 50, cost: 7000, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 7000, open: "09:00", close: "22:00", closedDays: [],
     lastOrder: "21:30",
     strollerReview: true,
     zone: "nampo",
@@ -1171,7 +1171,7 @@ const PLACES = [
   {
     id: "chaplin", name: "채플린", type: "카페",
     desc: "기장 바다 감성 카페",
-    stayMin: 50, cost: 6000, open: "09:00", close: "21:00", closedDays: [],
+    stayMin: 60, cost: 6000, open: "09:00", close: "21:00", closedDays: [],
     hoursByDay: {"토":["08:00","22:00"],"일":["08:00","22:00"]},
     dogReview: true,
     strollerReview: true,
@@ -1201,7 +1201,7 @@ const PLACES = [
   {
     id: "ogeunam", name: "오그남", type: "카페",
     desc: "송도 바다 빙수 카페",
-    stayMin: 50, cost: 8500, open: "10:00", close: "24:00", closedDays: [],
+    stayMin: 30, cost: 8500, open: "10:00", close: "24:00", closedDays: [],
     zone: "nampo",
     lat: 35.07711, lng: 129.02202,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -1213,7 +1213,7 @@ const PLACES = [
   {
     id: "lazy-moment", name: "레이지모먼트커피스탠드", type: "카페",
     desc: "온천천 아늑한 커피 스탠드",
-    stayMin: 40, cost: 7000, open: "11:00", close: "19:00", closedDays: ["수"],
+    stayMin: 30, cost: 7000, open: "11:00", close: "19:00", closedDays: ["수"],
     zone: "seomyeon",
     lat: 35.19615, lng: 129.08573,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -1225,7 +1225,7 @@ const PLACES = [
   {
     id: "haein", name: "해인", type: "카페",
     desc: "암남 숲과 바다 카페",
-    stayMin: 50, cost: 5000, open: "12:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 5000, open: "12:00", close: "22:00", closedDays: [],
     hoursByDay: {"토":["11:30","23:00"]},
     zone: "nampo",
     lat: 35.07482, lng: 129.01246,
@@ -1314,7 +1314,7 @@ const PLACES = [
   {
     id: "suyeong-market", name: "수영팔도상가시장", type: "쇼핑",
     desc: "동네 분위기 전통시장",
-    stayMin: 40, cost: 0, open: "07:00", close: "23:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "07:00", close: "23:00", closedDays: [],
     zone: "gwangan",
     lat: 35.16962, lng: 129.11672,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -1326,7 +1326,7 @@ const PLACES = [
   {
     id: "bujeon-market", name: "부전시장", type: "쇼핑",
     desc: "서면 옆 큰 전통시장",
-    stayMin: 50, cost: 0, open: "04:00", close: "19:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "04:00", close: "19:00", closedDays: [],
     zone: "seomyeon",
     lat: 35.16261, lng: 129.06091,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -1350,7 +1350,7 @@ const PLACES = [
   {
     id: "ttubeoks", name: "뚜벅스 광안점", type: "카페",
     desc: "광안리 바다 앞 카페",
-    stayMin: 50, cost: 6000, open: "09:30", close: "22:30", closedDays: [],
+    stayMin: 60, cost: 6000, open: "09:30", close: "22:30", closedDays: [],
     lastOrder: "21:55",
     zone: "gwangan",
     lat: 35.15478, lng: 129.12012,

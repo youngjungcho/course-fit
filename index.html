@@ -314,6 +314,12 @@
   .stay-ctl { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
   .stay-ctl b { font-weight: 600; min-width: 3.2em; text-align: center; }
   .stay-ctl b.changed { color: var(--accent); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+  .acts-q { font-size: 13px; color: var(--muted); margin-right: 2px; }
+  .acts .act { min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; }
+  .acts .act small { color: var(--muted); }
+  .acts .act.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .acts .act.on small { color: inherit; }
   .edit-msg { margin: 6px 0 0; color: var(--warn); font-size: 14px; }
   .edit-msg:empty { display: none; }
   .swap-panel { margin: 10px 0 0; padding: 12px; border-radius: 12px; background: var(--accent-soft); }
@@ -507,7 +513,7 @@ const track = (name, params = {}) => gtag("event", name, params);
 <script src="regions.js?v=20261118d"></script>
 <script>
 // ----- 지역: 고른 지역의 자료만 화면 안에서 불러와요 (지역을 바꿔도 새로고침하지 않아요) -----
-const REGION_VERSION = "20261126b";
+const REGION_VERSION = "20261211a";
 let REGION = null, PLACES = [], STARTS = [], COASTLINE = [], TRAVEL = {}, INLAND_NORTH = false;
 // 지역마다 달라지는 목록 (applyRegion에서 다시 만들어요)
 let HUBS = [], ENDS = [], ZONES = [], TRAVEL_INDEX = {}, NO_DATA_YET = {};
@@ -666,8 +672,9 @@ function readQuery(search = location.search) {
   state.glow = q.get("glow") === "1";
   // fix: "이곳 바꾸기"로 사람이 직접 고친 코스 (장소 순서). 조건에 안 맞으면 makeCourse에서 버려요
   state.fix = (q.get("fix") ?? "").split(",").filter((id) => PLACES.some((p) => p.id === id));
-  // stay: 장소별로 바꾼 머무는 시간 ("id:분"). 10분 단위, 10~240분만
-  state.stay = Object.fromEntries((q.get("stay") ?? "").split(",").map((x) => x.split(":")).filter(([id, m]) => state.fix.includes(id) && Number(m) >= STAY_MIN && Number(m) <= STAY_MAX && Number(m) % STAY_STEP === 0).map(([id, m]) => [id, Number(m)]));
+  // stay: 장소별로 바꾼 머무는 시간 ("id:분"). 10~240분, 10분 단위이거나 그곳 할 거리의 시간만
+  const actMin = (id, m) => PLACES.find((p) => p.id === id)?.acts?.some((a) => a.min === m);
+  state.stay = Object.fromEntries((q.get("stay") ?? "").split(",").map((x) => x.split(":")).filter(([id, m]) => state.fix.includes(id) && Number(m) >= STAY_MIN && Number(m) <= STAY_MAX && (Number(m) % STAY_STEP === 0 || actMin(id, Number(m)))).map(([id, m]) => [id, Number(m)]));
   // 앞 단계를 다 골라야 다음 단계로 갈 수 있어요
   const ready = [true, !!state.who, !!state.how, !!(state.date && state.from && state.depart && state.hours && state.budget)];
   let step = Math.min(3, Math.max(0, Number(q.get("step")) || 0));
@@ -816,10 +823,10 @@ const DOG_TRANSIT = `버스·지하철은 보통 반려견을 이동장에 넣�
 const EXAMPLE = {
   title: "제주 애월 · 반려견(작은 개)이랑 · 뚜벅이", sub: "토요일 10시 출발 · 6시간 · 1명 5만 원",
   q: "region=aewol&who=dog&dog=small&how=walk&from=aewol&time=10%3A00&hours=6&budget=50000",
-  // 바꿀 때는 이 조건으로 실제 코스를 띄워 보고 그대로 옮겨요 (2026-11-26 확인, 11월 28일 토요일 기준)
-  stops: [["10:20", "볼거리", "고내포구"], ["11:30", "식당", "단소 (점심)"], ["12:38", "쇼핑", "귤귤스토어 애월점"],
-    ["13:11", "카페", "카페 봄날"], ["14:07", "공원", "한담해안산책로"]],
-  foot: "5곳 · 버스·걷기 이동 · 1명 약 27,000원"
+  // 바꿀 때는 이 조건으로 실제 코스를 띄워 보고 그대로 옮겨요 (2026-12-11 확인, 12월 12일 토요일 기준)
+  stops: [["10:12", "쇼핑", "라이프워크 메가스토어 애월점"], ["11:30", "식당", "단소 (점심)"], ["12:47", "카페", "트라이브"],
+    ["13:40", "공원", "한담해안산책로"], ["14:28", "공원", "곽지해수욕장"]],
+  foot: "5곳 · 버스·걷기 이동 · 1명 약 36,000원"
 };
 function exampleCard() {
   return `<a class="example" id="example" href="?${EXAMPLE.q}&date=${nextSaturday()}&step=3">
@@ -1333,6 +1340,13 @@ function lastOrderMin(p, close) {
 // 머무는 시간(분): "머무는 시간 조절"로 바꾼 값(state.stay)이 있으면 그걸 써요. 직접 바꾼 코스(fix)에서만 쓰여요
 const STAY_STEP = 10, STAY_MIN = 10, STAY_MAX = 240;
 const stayOf = (p) => state.stay?.[p.id] ?? p.stayMin;
+// 할 거리(acts): 그곳에서 뭘 하느냐에 따라 머무는 시간이 달라요. 예: [{ name: "고기 구이", min: 70 }, { name: "냉면만", min: 35 }]
+//   식당은 주문 뒤 음식이 나오는 시간까지 넣은 값이에요. stayMin과 같은 시간인 할 거리가 처음 고른 것이고,
+//   손님이 다른 할 거리를 고르면 그 시간(state.stay)으로 코스를 다시 짜요
+const actOf = (p) => p.acts?.find((a) => a.min === stayOf(p)) ?? null;
+// 평소 대기(wait): 줄 서는 시간(분) { weekday, weekend }. 주말·공휴일엔 weekend를 써요. 모르면 칸이 없고 0분으로 봐요
+const offDay = (iso = state.date) => Boolean(HOLIDAYS[iso]) || ["토", "일"].includes(dayOf(iso));
+const waitOf = (p, iso = state.date) => (p.wait ? (offDay(iso) ? p.wait.weekend : p.wait.weekday) ?? 0 : 0);
 const chargesHere = (p) => p.evChargerMin !== null && p.evChargerMin <= 5 && p.stayMin >= 50;
 
 // 일몰 시각(한국 시간, 분). 미국 해양대기청(NOAA)의 간단한 태양 계산식이에요. 애월 기준으로 1~2분 차이 정도
@@ -1435,12 +1449,14 @@ function visit(ctx, p) {
   if (open && begin < toMin(open) && !waitUntil(toMin(open))) return null;
   // 점심때(11:30) 30분 안쪽 전에 식당에 들어갈 수 있으면 점심때까지 기다렸다 들어가요
   if (p.type === "식당" && begin >= LUNCH_FROM - 30 && begin < LUNCH_FROM) begin = LUNCH_FROM;
-  const hitBreak = (p.breaks ?? []).find(([from, to]) => begin < toMin(to) && begin + stayOf(p) > toMin(from));
+  // 줄 서는 곳이면 도착해서 그만큼 기다린 뒤에 들어가요 (마지막 주문도 줄 선 뒤 기준)
+  const wait = waitOf(p);
+  const hitBreak = (p.breaks ?? []).find(([from, to]) => begin < toMin(to) && begin + wait + stayOf(p) > toMin(from));
   if (hitBreak && !waitUntil(toMin(hitBreak[1]))) return null;
-  const leave = begin + stayOf(p);
+  const leave = begin + wait + stayOf(p);
   if (leave > ctx.endMin) return null;
   if (close && leave > toMin(close)) return null;
-  if (close && begin > lastOrderMin(p, close)) return null;
+  if (close && begin + wait > lastOrderMin(p, close)) return null;
   // 끝나는 곳이 있으면 거기까지 돌아가는 시간도 넣어서 시간 안에 들어와야 해요
   if (p === ctx.goal) return null; // 노을 명소는 마지막에 따로 붙여요
   const end = ctx.goal ?? (ctx.noBack ? null : endPoint()), back = end && travel(p, end, state.how, mv.car);
@@ -1474,7 +1490,7 @@ function visit(ctx, p) {
   if (isSunsetNamed(p) && leave < sunsetToday() - 120) score -= 100;
   // 바닷가·산 쪽 위주를 골랐으면 그쪽 장소를 먼저 (식당은 산 쪽에 적어서 조금만)
   if (state.area === "sea" || state.area === "mountain") score += (isInland(p) === (state.area === "mountain") ? 1 : -1) * (p.type === "식당" ? 15 : 40);
-  return { place: p, move: mv, begin, leave, score };
+  return { place: p, move: mv, begin, leave, wait, score };
 }
 
 function add(ctx, stop) {
@@ -1506,6 +1522,9 @@ function extend(ctx, pool, limit = maxStops()) {
 // 정한 순서대로 다녀 보기 (규칙에 안 맞으면 null)
 function follow(places, goal = null) {
   const ctx = startCtx(goal);
+  // 코스를 짤 때 남는 시간에 카페·쇼핑을 한 곳 더 허락했을 수 있어요. 이미 든 개수만큼은 그대로 허락해요
+  ctx.maxCafes = Math.max(ctx.maxCafes, places.filter((p) => p.type === "카페").length);
+  ctx.maxShops = Math.max(ctx.maxShops, places.filter((p) => p.type === "쇼핑").length);
   for (const p of places) {
     const v = visit(ctx, p);
     if (!v) return null;
@@ -1578,13 +1597,13 @@ function glowCands(c, pool, only = null) {
     .map((p) => {
       const mv = travel(c.here, p, state.how, c.car);
       if (mv.min === Infinity) return null;
-      const begin = Math.max(c.now + mv.min, target), leave = Math.max(begin + stayOf(p), sunset + GLOW_AFTER);
+      const wait = waitOf(p), begin = Math.max(c.now + mv.min, target), leave = Math.max(begin + wait + stayOf(p), sunset + GLOW_AFTER);
       const [open, close] = hoursOf(p);
       if (begin > sunset - 10) return null; // 해 지기 10분 전엔 도착해야 노을을 봐요
       if (open && begin < toMin(open)) return null;
       if (close && toMin(close) < sunset + GLOW_AFTER) return null;
       if (c.spent + costOf(p) + mv.fare > state.budget) return null;
-      return { place: p, move: mv, begin, leave, score: -mv.min + (isSunsetNamed(p) ? 15 : 0) };
+      return { place: p, move: mv, begin, leave, wait, score: -mv.min + (isSunsetNamed(p) ? 15 : 0) };
     }).filter(Boolean).sort((a, b) => b.score - a.score);
 }
 
@@ -1611,6 +1630,8 @@ function swapOptions(stops, back, i, pool) {
 // 순서·머무는 시간을 바꾼 코스가 안 될 때 이유: 앞에서부터 하나씩 넣어 보며 처음 막히는 곳을 찾아요
 function editWhy(places, pool) {
   const ctx = startCtx();
+  ctx.maxCafes = Math.max(ctx.maxCafes, places.filter((p) => p.type === "카페").length);
+  ctx.maxShops = Math.max(ctx.maxShops, places.filter((p) => p.type === "쇼핑").length);
   for (const p of places) {
     const v = visit(ctx, p);
     if (!v) {
@@ -2386,7 +2407,8 @@ function renderResult() {
         <button class="mv" data-i="${i}" data-d="-1" aria-label="${esc(s.place.name)} 한 칸 앞으로" ${i === 0 || lockedAt(i) ? "disabled" : ""}>▲</button><button class="mv" data-i="${i}" data-d="1" aria-label="${esc(s.place.name)} 한 칸 뒤로" ${i === stops.length - 1 || lockedAt(i + 1) ? "disabled" : ""}>▼</button></span>` : ""}</div>
       <div class="name"><span class="ticon" aria-hidden="true">${TYPE_ICON[s.place.type] ?? "📍"}</span><a class="pname" href="${placeUrl(s.place)}" target="_blank" rel="noopener" data-map="name" aria-label="${esc(s.place.name)} 카카오맵에서 보기">${esc(s.place.name)}<span class="ext" aria-hidden="true">↗</span></a><button class="skip" data-id="${s.place.id}" data-i="${i}" aria-label="${esc(s.place.name)} 빼거나 다른 곳으로 바꾸기" aria-expanded="false" aria-controls="swap-${i}" title="이곳 빼기·바꾸기">✕</button></div>
       ${s.place.desc ? `<div class="desc">${esc(s.place.desc)}</div>` : ""}
-      <div class="meta">${kindLabel(s.place)} · <span class="stay-ctl"><button class="st" data-i="${i}" data-d="-1" aria-label="${esc(s.place.name)} 머무는 시간 ${STAY_STEP}분 줄이기" ${stayOf(s.place) <= STAY_MIN ? "disabled" : ""}>−</button><b${stayOf(s.place) !== s.place.stayMin ? ` class="changed" title="처음엔 ${s.place.stayMin}분"` : ""}>${stayOf(s.place)}분</b><button class="st" data-i="${i}" data-d="1" aria-label="${esc(s.place.name)} 머무는 시간 ${STAY_STEP}분 늘리기" ${stayOf(s.place) >= STAY_MAX ? "disabled" : ""}>＋</button></span> · ${costLabel(s.place)}${s.place.lastOrder && !s.place.hoursByDay ? ` · ${isFood(s.place) ? "마지막 주문" : "입장 마감"} ${s.place.lastOrder}` : ""}</div>
+      <div class="meta">${kindLabel(s.place)} · <span class="stay-ctl"><button class="st" data-i="${i}" data-d="-1" aria-label="${esc(s.place.name)} 머무는 시간 ${STAY_STEP}분 줄이기" ${stayOf(s.place) <= STAY_MIN ? "disabled" : ""}>−</button><b${stayOf(s.place) !== s.place.stayMin ? ` class="changed" title="처음엔 ${s.place.stayMin}분"` : ""}>${stayOf(s.place)}분</b><button class="st" data-i="${i}" data-d="1" aria-label="${esc(s.place.name)} 머무는 시간 ${STAY_STEP}분 늘리기" ${stayOf(s.place) >= STAY_MAX ? "disabled" : ""}>＋</button></span> · ${costLabel(s.place)}${s.place.lastOrder && !s.place.hoursByDay ? ` · ${isFood(s.place) ? "마지막 주문" : "입장 마감"} ${s.place.lastOrder}` : ""}${s.wait ? ` · <span class="wait-note">${em("⏳")} ${offDay() ? "주말" : "평일"} 대기 약 ${s.wait}분 포함</span>` : ""}</div>
+      ${s.place.acts?.length ? `<div class="acts" role="group" aria-label="${esc(s.place.name)}에서 할 거리"><span class="acts-q">뭐 할 거예요?</span>${s.place.acts.map((a) => `<button class="act${actOf(s.place) === a ? " on" : ""}" data-i="${i}" data-m="${a.min}" aria-pressed="${actOf(s.place) === a}">${esc(a.name)} <small>${a.min}분</small></button>`).join("")}</div>` : ""}
       <div class="badges">${MUST.has(s.place) ? `<span class="badge must">${em("📌")} 꼭 갈 곳</span>` : ""}${badgesFor(s)}</div>
       <div class="links">${mapLinks(s.place)}</div>
       ${moreInfo(s.place)}
@@ -2472,11 +2494,21 @@ function renderResult() {
     [places[i], places[j]] = [places[j], places[i]];
     applyEdit(i, places, { ...state.stay }, `.mv[data-i="${j}"][data-d="${b.dataset.d}"]`, "edit_order");
   }; });
+  // −/＋는 10분 단위로 맞춰요 (할 거리 시간이 35분이면 ＋는 40분, −는 30분)
+  const stepStay = (m, d) => d > 0 ? Math.floor(m / STAY_STEP) * STAY_STEP + STAY_STEP : Math.ceil(m / STAY_STEP) * STAY_STEP - STAY_STEP;
   screen.querySelectorAll(".st").forEach((b) => { b.onclick = () => {
-    const i = Number(b.dataset.i), p = order[i], m = Math.min(STAY_MAX, Math.max(STAY_MIN, stayOf(p) + Number(b.dataset.d) * STAY_STEP));
+    const i = Number(b.dataset.i), p = order[i], m = Math.min(STAY_MAX, Math.max(STAY_MIN, stepStay(stayOf(p), Number(b.dataset.d))));
     const stay = { ...state.stay, [p.id]: m };
     if (m === p.stayMin) delete stay[p.id]; // 처음 값으로 돌아오면 지워요
     applyEdit(i, order, stay, `.st[data-i="${i}"][data-d="${b.dataset.d}"]`, "edit_stay");
+  }; });
+  // 할 거리 고르기: 고른 할 거리의 시간으로 머무는 시간을 바꿔요 (규칙에 안 맞으면 이유를 알려 줘요)
+  screen.querySelectorAll(".act").forEach((b) => { b.onclick = () => {
+    const i = Number(b.dataset.i), p = order[i], m = Number(b.dataset.m);
+    if (m === stayOf(p)) return;
+    const stay = { ...state.stay, [p.id]: m };
+    if (m === p.stayMin) delete stay[p.id];
+    applyEdit(i, order, stay, `.act[data-i="${i}"][data-m="${m}"]`, "edit_act");
   }; });
   // ✕: 바로 빼지 않고 그 자리에 갈 만한 비슷한 곳 3개를 먼저 보여 줘요 ("그냥 빼기"도 있어요)
   const justSkip = (id, i) => { state.must = state.must.filter((x) => x !== id); if (!state.skip.includes(id)) state.skip.push(id); state.alt = 0; state.fix = []; state.stay = {}; redo(i); };

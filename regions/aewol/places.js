@@ -9,6 +9,9 @@
 //   type          "식당" | "카페" | "볼거리" | "공원" | "쇼핑"
 //   desc          카드에 보여 줄 한 줄 소개 (메모에 적은 관광공사·카카오맵 내용에서만 뽑았어요)
 //   stayMin       머무는 시간(분) — 코스 짤 때 쓰는 대략 값
+//   acts          (있을 때만) 할 거리별 머무는 시간 [{ name: "고기 구이", min: 70 }, { name: "냉면만", min: 35 }]
+//                 식당은 주문 뒤 음식이 나오는 시간까지 넣어요. 하나는 stayMin과 같아야 해요(처음 고를 할 거리). 손님이 코스에서 골라요
+//   wait          (있을 때만) 평소 줄 서는 시간(분) { weekday: 10, weekend: 40 } — 모르는 쪽은 null. 정하는 법은 tools/AGENT_RULES.md
 //   cost          1인 예상 비용(원). 무료면 0 (모르면 null)
 //   open, close   운영시간 "HH:MM" (24시간이면 "00:00", "24:00" / 모르면 null)
 //   lastOrder     식당·카페는 마지막 주문, 볼거리는 입장 마감 "HH:MM" (메모에 적은 관광공사·카카오맵 정보에서. 없으면 칸 없음 → 식당은 닫기 1시간 전, 카페는 30분 전으로 어림, 볼거리는 닫기 전에 나오기만 하면 돼요)
@@ -78,7 +81,7 @@ const PLACES = [
   {
     id: "gwakji-beach", name: "곽지해수욕장", type: "공원",
     desc: "해수욕장, 경사로·장애인 화장실 있음",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     beachSeason: ["06-24", "08-31"], // 2025년 개장 기간(10~19시). 2026년 날짜는 아직 확인 못 했어요
     lat: 33.45596, lng: 126.30650,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -90,7 +93,7 @@ const PLACES = [
   {
     id: "gonae-port", name: "고내포구", type: "볼거리",
     desc: "고내리 바닷가 포구",
-    stayMin: 30, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 20, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.46703, lng: 126.33790,
     dogReview: true,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -207,7 +210,7 @@ const PLACES = [
     id: "blissful-jeju", name: "블리스풀 제주", type: "카페",
     forDogs: true,
     desc: "잔디 운동장이 있는 애견카페",
-    stayMin: 60, cost: 5000, open: "10:00", close: "18:00", closedDays: ["금"],
+    stayMin: 70, cost: 5000, open: "10:00", close: "18:00", closedDays: ["금"],
     seasonalHours: true,
     hoursByDay: { "토": ["10:00", "19:00"], "일": ["10:00", "19:00"] },
     lat: 33.40520, lng: 126.40730,
@@ -220,7 +223,7 @@ const PLACES = [
   {
     id: "jangin-house", name: "장인의집", type: "식당",
     desc: "만두전골·갈비탕",
-    stayMin: 60, cost: 20000, open: "09:00", close: "22:00", lastOrder: "21:00", closedDays: [],
+    stayMin: 70, cost: 20000, open: "09:00", close: "22:00", lastOrder: "21:00", closedDays: [],
     lat: 33.46577, lng: 126.32685,
     dog: null, stroller: true, stepFree: true, solo: null,
     station: "애월중학교 정류장 걸어서 6분", bikeRack: null, evChargerMin: 3, parking: true,
@@ -231,7 +234,7 @@ const PLACES = [
   {
     id: "danso", name: "단소", type: "식당",
     desc: "한상차림·도시락 (점심만)",
-    stayMin: 50, cost: 17000, open: "11:00", close: "15:30", lastOrder: "14:50", closedDays: ["일"],
+    stayMin: 60, cost: 17000, open: "11:00", close: "15:30", lastOrder: "14:50", closedDays: ["일"],
     babyChair: true,
     lat: 33.46442, lng: 126.32263,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -254,7 +257,7 @@ const PLACES = [
   {
     id: "simba-curry", name: "심바카레", type: "식당",
     desc: "돈카츠 카레",
-    stayMin: 50, cost: 14000, open: "10:00", close: "19:00", lastOrder: "18:30", closedDays: ["수"],
+    stayMin: 40, cost: 14000, open: "10:00", close: "19:00", lastOrder: "18:30", closedDays: ["수"],
     breaks: [["15:00", "16:00"]],
     lat: 33.46339, lng: 126.31685,
     dogRule: "이동가방이나 유모차에 넣어서",
@@ -268,7 +271,7 @@ const PLACES = [
   {
     id: "aewolri-makguksu", name: "애월리순메밀막국수", type: "식당",
     desc: "막국수·평양냉면",
-    stayMin: 50, cost: 11000, open: "10:00", close: "20:00", lastOrder: "19:30", closedDays: [],
+    stayMin: 40, cost: 11000, open: "10:00", close: "20:00", lastOrder: "19:30", closedDays: [],
     lat: 33.46563, lng: 126.31639,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "신설동 정류장 걸어서 3분", bikeRack: null, evChargerMin: 5, parking: true,
@@ -375,7 +378,7 @@ const PLACES = [
   {
     id: "aewol-onuii", name: "애월오누이 제주", type: "식당",
     desc: "성게미역국·전복돌솥밥, 아침 7시부터",
-    stayMin: 50, cost: 15000, open: "07:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 15000, open: "07:00", close: "20:00", closedDays: [],
     lat: 33.46659, lng: 126.31891,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "애월환승정류장(애월리) 정류장 걸어서 3분", bikeRack: null, evChargerMin: 4, parking: null,
@@ -409,7 +412,7 @@ const PLACES = [
   {
     id: "bluegrass", name: "블루그라스", type: "식당",
     desc: "떡갈비·열무국수, 혼밥 좋아요",
-    stayMin: 50, cost: 10800, open: "11:30", close: "15:30", lastOrder: "15:00", closedDays: ["목"],
+    stayMin: 70, cost: 10800, open: "11:30", close: "15:30", lastOrder: "15:00", closedDays: ["목"],
     hoursByDay: { "토": ["10:00", "15:30"], "일": ["10:00", "15:30"] },
     lat: 33.44740, lng: 126.30922,
     dog: true, stroller: null, stepFree: false, solo: true,
@@ -601,7 +604,7 @@ const PLACES = [
   {
     id: "guisai", name: "구이사이식당", type: "식당",
     desc: "정식·해장국, 아침 7시부터",
-    stayMin: 50, cost: 10000, open: "07:00", close: "23:00", closedDays: ["일"],
+    stayMin: 60, cost: 10000, open: "07:00", close: "23:00", closedDays: ["일"],
     breaks: [["15:00", "17:00"]],
     babyChair: true,
     lat: 33.47226, lng: 126.36854,
@@ -664,7 +667,7 @@ const PLACES = [
   {
     id: "meat-town", name: "미트타운", type: "식당",
     desc: "수제버거, 야외 정원",
-    stayMin: 50, cost: 11500, open: "10:00", close: "21:00", closedDays: [],
+    stayMin: 40, cost: 11500, open: "10:00", close: "21:00", closedDays: [],
     hoursByDay: { "월": ["10:00", "19:00"] },
     lat: 33.47906, lng: 126.39132,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -700,7 +703,7 @@ const PLACES = [
   {
     id: "dalja-cafe", name: "달자카페", type: "카페",
     desc: "오션뷰 카페",
-    stayMin: 50, cost: 4500, open: "10:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 4500, open: "10:00", close: "18:00", closedDays: [],
     lat: 33.48374, lng: 126.37975,
     dog: true, stroller: null, stepFree: false, solo: null,
     station: "구엄포구 정류장 걸어서 4분", bikeRack: null, evChargerMin: 18, parking: null,
@@ -711,7 +714,7 @@ const PLACES = [
   {
     id: "sogil-dabang", name: "소길다방", type: "카페",
     desc: "핸드드립·카이막",
-    stayMin: 50, cost: 6500, open: "10:00", close: "18:00", lastOrder: "17:30", closedDays: ["화"],
+    stayMin: 30, cost: 6500, open: "10:00", close: "18:00", lastOrder: "17:30", closedDays: ["화"],
     lat: 33.43878, lng: 126.37939,
     dog: true, stroller: null, stepFree: false, solo: null,
     station: "소길리사무소 정류장 걸어서 2분", bikeRack: null, evChargerMin: 3, parking: true,
@@ -736,7 +739,7 @@ const PLACES = [
   {
     id: "cutiepie-cafe", name: "큐티파이카페", type: "카페",
     desc: "오션뷰 브런치 카페, 밤 12시까지",
-    stayMin: 50, cost: 6500, open: "08:30", close: "24:00", closedDays: [],
+    stayMin: 60, cost: 6500, open: "08:30", close: "24:00", closedDays: [],
     lat: 33.47788, lng: 126.36874,
     dog: true, stroller: true, stepFree: true, solo: null,
     station: "중엄새물 정류장 걸어서 1분", bikeRack: null, evChargerMin: 6, parking: true,
@@ -747,7 +750,7 @@ const PLACES = [
   {
     id: "siso-kaymak", name: "시소카이막 애월점", type: "카페",
     desc: "카이막 카페",
-    stayMin: 40, cost: 13000, open: "09:00", close: "19:00", closedDays: [],
+    stayMin: 30, cost: 13000, open: "09:00", close: "19:00", closedDays: [],
     hoursByDay: { "토": ["09:00", "20:00"], "일": ["09:00", "20:00"] },
     lat: 33.47802, lng: 126.36407,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -771,7 +774,7 @@ const PLACES = [
   {
     id: "windstone", name: "윈드스톤", type: "카페",
     desc: "북카페 (독립서점)",
-    stayMin: 50, cost: 5500, open: "09:00", close: "17:00", closedDays: [],
+    stayMin: 60, cost: 5500, open: "09:00", close: "17:00", closedDays: [],
     hoursByDay: { "일": ["12:00", "17:00"] },
     lat: 33.46048, lng: 126.43609,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -809,7 +812,7 @@ const PLACES = [
   {
     id: "keun-nokkome", name: "큰노꼬메오름", type: "공원",
     desc: "가파른 오름, 정상 전망대",
-    stayMin: 150, cost: 0, open: "00:00", close: "24:00", closedDays: [],
+    stayMin: 30, cost: 0, open: "00:00", close: "24:00", closedDays: [],
     lat: 33.38944, lng: 126.41040,
     dogRule: "목줄 필수",
     dogReview: true,

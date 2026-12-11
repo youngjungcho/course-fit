@@ -68,7 +68,7 @@ const PLACES = [
   {
     id: "andeok-valley", name: "안덕계곡", type: "공원",
     desc: "숲과 기암절벽의 계곡",
-    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 30, cost: 0, open: null, close: null, closedDays: [],
     dogReview: true,
     lat: 33.25733, lng: 126.35291,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -375,7 +375,7 @@ const PLACES = [
   {
     id: "yanggabros", name: "양가형제", type: "식당",
     desc: "레트로 수제버거",
-    stayMin: 50, cost: 15900, open: "11:00", close: "19:30", closedDays: ["목"],
+    stayMin: 40, cost: 15900, open: "11:00", close: "19:30", closedDays: ["목"],
     lastOrder: "18:30",
     breaks: [["15:00","16:00"]],
     lat: 33.30736, lng: 126.25402,
@@ -607,7 +607,7 @@ const PLACES = [
   {
     id: "mippeun-bakery", name: "미쁜제과", type: "카페",
     desc: "한옥의 빵집",
-    stayMin: 50, cost: 6000, open: "09:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 6000, open: "09:00", close: "20:00", closedDays: [],
     lastOrder: "19:30",
     dogRule: "야외 마당만",
     dogReview: true,
@@ -635,7 +635,7 @@ const PLACES = [
   {
     id: "saily-coffee", name: "사일리커피", type: "카페",
     desc: "바다 품은 아늑한 카페",
-    stayMin: 50, cost: 7000, open: "10:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 7000, open: "10:00", close: "18:00", closedDays: [],
     babyChair: true,
     lat: 33.20015, lng: 126.27578,
     dog: true, stroller: null, stepFree: null, solo: null,

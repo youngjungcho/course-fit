@@ -20,7 +20,7 @@ const PLACES = [
   {
     id: "keuneong", name: "남원큰엉해변", type: "공원",
     desc: "바다와 절벽이 어우러진 산책길",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.27338, lng: 126.70372,
     dog: null, stroller: null, stepFree: true, solo: null,
     station: "동부보건소 정류장 걸어서 4분", bikeRack: null, evChargerMin: 2, parking: null,
@@ -198,7 +198,7 @@ const PLACES = [
   {
     id: "wimi-jeongsik", name: "위미정식", type: "식당",
     desc: "도민이 찾는 푸짐한 한상",
-    stayMin: 50, cost: 11000, open: "10:30", close: "15:00", closedDays: ["일"],
+    stayMin: 60, cost: 11000, open: "10:30", close: "15:00", closedDays: ["일"],
     lat: 33.27177, lng: 126.66382,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "상원동 정류장 걸어서 7분", bikeRack: null, evChargerMin: 8, parking: null,
@@ -223,7 +223,7 @@ const PLACES = [
   {
     id: "gongsaemi59", name: "공새미59", type: "식당",
     desc: "제주 농가 보말칼국수",
-    stayMin: 50, cost: 11000, open: "08:30", close: "15:00", closedDays: ["월","화"],
+    stayMin: 40, cost: 11000, open: "08:30", close: "15:00", closedDays: ["월","화"],
     lat: 33.26427, lng: 126.64056,
     dog: true, stroller: null, stepFree: true, solo: null,
     station: "공천포 정류장 걸어서 3분", bikeRack: null, evChargerMin: 17, parking: null,
@@ -247,7 +247,7 @@ const PLACES = [
   {
     id: "gwendang", name: "괸당네식당 본점", type: "식당",
     desc: "흑돼지 주물럭",
-    stayMin: 60, cost: 10000, open: "10:00", close: "20:00", closedDays: ["월"],
+    stayMin: 70, cost: 10000, open: "10:00", close: "20:00", closedDays: ["월"],
     lat: 33.27845, lng: 126.71837,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "남원포구입구 정류장 걸어서 2분", bikeRack: null, evChargerMin: 3, parking: null,
@@ -316,7 +316,7 @@ const PLACES = [
   {
     id: "warangwarang", name: "와랑와랑", type: "카페",
     desc: "제주 돌담과 정원 카페",
-    stayMin: 50, cost: 6300, open: "11:00", close: "17:00", closedDays: ["수","목"],
+    stayMin: 60, cost: 6300, open: "11:00", close: "17:00", closedDays: ["수","목"],
     lat: 33.27223, lng: 126.67653,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "세천동 정류장 걸어서 7분", bikeRack: null, evChargerMin: 10, parking: null,
@@ -340,7 +340,7 @@ const PLACES = [
   {
     id: "seoyeon-house", name: "카페서연의집", type: "카페",
     desc: "위미 바다 앞 카페",
-    stayMin: 50, cost: 7500, open: "10:00", close: "19:00", closedDays: [],
+    stayMin: 60, cost: 7500, open: "10:00", close: "19:00", closedDays: [],
     lat: 33.26945, lng: 126.65559,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "위미초등학교 정류장 걸어서 9분", bikeRack: null, evChargerMin: 7, parking: null,

@@ -301,7 +301,7 @@ const PLACES = [
   {
     id: "jusangjeolli", name: "양남 주상절리 전망대", type: "공원",
     desc: "부채꼴 주상절리 바닷가 전망대와 파도소리길",
-    stayMin: 50, cost: 0, open: "09:00", close: "18:00", closedDays: ["월"],
+    stayMin: 30, cost: 0, open: "09:00", close: "18:00", closedDays: ["월"],
     lastOrder: "17:00",
     lat: 35.68903, lng: 129.47187,
     dog: null, stroller: true, stepFree: true, solo: null,
@@ -396,7 +396,7 @@ const PLACES = [
   {
     id: "jungang-market", name: "경주중앙시장", type: "쇼핑",
     desc: "경주 가장 큰 전통시장, 주말 야시장",
-    stayMin: 50, cost: 0, open: "09:00", close: "19:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "09:00", close: "19:00", closedDays: [],
     lat: 35.84393, lng: 129.20672,
     dog: true, stroller: true, stepFree: true, solo: null,
     station: null, bikeRack: null, evChargerMin: null, parking: true,
@@ -407,7 +407,7 @@ const PLACES = [
   {
     id: "seongdong-market", name: "성동시장", type: "쇼핑",
     desc: "먹거리 많은 시내 시장",
-    stayMin: 40, cost: 0, open: "07:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "07:00", close: "20:00", closedDays: [],
     lat: 35.84539, lng: 129.21631,
     dog: true, stroller: true, stepFree: true, solo: null,
     station: null, bikeRack: null, evChargerMin: null, parking: true,
@@ -453,7 +453,7 @@ const PLACES = [
   {
     id: "dosol-maeul", name: "도솔마을", type: "식당",
     desc: "한옥에서 먹는 정식",
-    stayMin: 50, cost: 13000, open: "11:00", close: "20:30", closedDays: ["화","수"],
+    stayMin: 60, cost: 13000, open: "11:00", close: "20:30", closedDays: ["화","수"],
     lastOrder: "19:30", breaks: [["15:00","17:00"]],
     babyChair: true,
     lat: 35.83700, lng: 129.21128,
@@ -466,7 +466,7 @@ const PLACES = [
   {
     id: "jeongnok-ssambap", name: "정록쌈밥", type: "식당",
     desc: "대릉원 앞 쌈밥 정식",
-    stayMin: 50, cost: 18000, open: "10:30", close: "20:30", closedDays: [],
+    stayMin: 60, cost: 18000, open: "10:30", close: "20:30", closedDays: [],
     breaks: [["15:30","17:00"]],
     lat: 35.83875, lng: 129.21384,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -478,7 +478,7 @@ const PLACES = [
   {
     id: "gurossambap", name: "이풍녀구로쌈밥", type: "식당",
     desc: "대릉원 앞 쌈밥 정식",
-    stayMin: 50, cost: 18000, open: "09:00", close: "20:30", closedDays: [],
+    stayMin: 60, cost: 18000, open: "09:00", close: "20:30", closedDays: [],
     babyChair: true,
     lat: 35.83596, lng: 129.21779,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -525,7 +525,7 @@ const PLACES = [
   {
     id: "hamyangjip", name: "함양집", type: "식당",
     desc: "한우물회·국밥",
-    stayMin: 40, cost: 15000, open: "10:30", close: "19:40", closedDays: ["수"],
+    stayMin: 70, cost: 15000, open: "10:30", close: "19:40", closedDays: ["수"],
     breaks: [["15:30","17:00"]],
     lat: 35.85196, lng: 129.26227,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -537,7 +537,7 @@ const PLACES = [
   {
     id: "baeknyeon-sonnim", name: "백년손님", type: "식당",
     desc: "불고기 정식",
-    stayMin: 50, cost: 14900, open: "09:00", close: "20:00", closedDays: ["수"],
+    stayMin: 60, cost: 14900, open: "09:00", close: "20:00", closedDays: ["수"],
     hoursByDay: {"토":["09:00","20:30"],"일":["09:00","20:30"]}, breaks: [["15:00","16:40"]],
     lat: 35.83429, lng: 129.21295,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -549,7 +549,7 @@ const PLACES = [
   {
     id: "ryoko", name: "료코", type: "식당",
     desc: "일본식 덮밥",
-    stayMin: 50, cost: 14000, open: "11:00", close: "21:30", closedDays: ["화"],
+    stayMin: 40, cost: 14000, open: "11:00", close: "21:30", closedDays: ["화"],
     lastOrder: "20:30", breaks: [["15:30","17:00"]],
     lat: 35.83533, lng: 129.21277,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -621,7 +621,7 @@ const PLACES = [
   {
     id: "cheongsudang", name: "청수당", type: "카페",
     desc: "연못이 있는 한옥 카페",
-    stayMin: 50, cost: 8500, open: "10:30", close: "21:30", closedDays: [],
+    stayMin: 60, cost: 8500, open: "10:30", close: "21:30", closedDays: [],
     hoursByDay: {"일":["10:00","21:30"]},
     lat: 35.83498, lng: 129.21081,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -679,7 +679,7 @@ const PLACES = [
   {
     id: "noworz", name: "노워즈", type: "카페",
     desc: "한옥 디저트 카페",
-    stayMin: 40, cost: 5100, open: "12:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 5100, open: "12:00", close: "18:00", closedDays: [],
     lastOrder: "17:30",
     lat: 35.83926, lng: 129.20949,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -702,7 +702,7 @@ const PLACES = [
   {
     id: "wolseong-bakery", name: "월성과자점", type: "카페",
     desc: "한옥 과자점 카페",
-    stayMin: 40, cost: 6500, open: "09:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 6500, open: "09:00", close: "20:00", closedDays: [],
     lastOrder: "19:30",
     lat: 35.83645, lng: 129.21194,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -726,7 +726,7 @@ const PLACES = [
   {
     id: "gampo-cafe", name: "감포이견대카페", type: "카페",
     desc: "감포 바다 앞 카페",
-    stayMin: 40, cost: 5000, open: "09:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 5000, open: "09:00", close: "20:00", closedDays: [],
     lastOrder: "19:50",
     lat: 35.74536, lng: 129.48471,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -738,7 +738,7 @@ const PLACES = [
   {
     id: "bookhome", name: "북홈", type: "카페",
     desc: "보문단지 북카페",
-    stayMin: 50, cost: null, open: "11:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: null, open: "11:00", close: "22:00", closedDays: [],
     lat: 35.84468, lng: 129.28795,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: null, bikeRack: null, evChargerMin: null, parking: true,

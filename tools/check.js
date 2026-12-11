@@ -50,7 +50,7 @@ for (const depart of DEPART_) for (const hours of HOURS_) for (const budget of B
     if (T.closedOn(p, date)) why.push(`${p.name} 쉬는 날`);
     if (open && s.begin < T.toMin(open)) why.push(`${p.name} 문 열기 전`);
     if (close && s.leave > T.toMin(close)) why.push(`${p.name} 문 닫은 뒤`);
-    if (close && s.begin > T.lastOrderMin(p, close)) why.push(`${p.name} 마지막 주문 뒤`);
+    if (close && s.begin + (s.wait ?? 0) > T.lastOrderMin(p, close)) why.push(`${p.name} 마지막 주문 뒤`);
     if ((p.breaks ?? []).some(([a, b]) => s.begin < T.toMin(b) && s.leave > T.toMin(a))) why.push(`${p.name} 쉬는 시간`);
     if (need && !T.meetsNeed(p, need)) why.push(`${p.name} 조건(${need}) 확인 안 됨`);
     const prev = r.stops[i - 1];

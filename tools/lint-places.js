@@ -13,7 +13,7 @@ const TYPES = ["식당", "카페", "볼거리", "공원", "쇼핑"];
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const REQUIRED = ["id", "name", "type", "desc", "stayMin", "cost", "open", "close", "closedDays", "lat", "lng", "dog", "stroller", "stepFree", "solo", "station", "bikeRack", "evChargerMin", "parking", "kakaoId", "note", "sources"];
 const TRI = ["dog", "stroller", "stepFree", "solo", "bikeRack", "parking"]; // true / false / null
-const OPTIONAL = ["lastOrder", "closedMonthly", "closedHolidays", "holidayShift", "holidayOpen", "babyChair", "hoursByDay", "beachSeason", "seasonalHours", "breaks", "dogRule", "forDogs", "dogReview", "strollerReview", "indoor", "zone"];
+const OPTIONAL = ["lastOrder", "closedMonthly", "closedHolidays", "holidayShift", "holidayOpen", "babyChair", "hoursByDay", "beachSeason", "seasonalHours", "breaks", "dogRule", "forDogs", "dogReview", "strollerReview", "indoor", "zone", "acts", "wait"];
 const isTime = (v) => typeof v === "string" && /^([01]\d|2[0-4]):[0-5]\d$/.test(v);
 const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 
@@ -55,6 +55,25 @@ function lint(r) {
     if (!TYPES.includes(p.type)) E(p, `type "${p.type}"는 ${TYPES.join("·")} 중 하나여야 해요`);
     if (!p.desc || p.desc.length > 40) W(p, `desc가 비었거나 길어요(${p.desc?.length ?? 0}자)`);
     if (!(Number.isInteger(p.stayMin) && p.stayMin >= 10 && p.stayMin <= 240)) E(p, `stayMin ${p.stayMin}이 이상해요`);
+    // 할 거리(acts): 2개 이상, 이름은 짧게, 시간은 5분 단위 10~240분, 시간이 겹치지 않고 하나는 stayMin과 같아야 해요
+    if ("acts" in p) {
+      const a = p.acts;
+      if (!Array.isArray(a) || a.length < 2) E(p, "acts는 할 거리 2개 이상 [{ name, min }]");
+      else {
+        a.forEach((x) => {
+          if (!(typeof x?.name === "string" && x.name.trim() && x.name.length <= 12)) E(p, `acts 이름 "${x?.name}"은 1~12자`);
+          if (!(Number.isInteger(x?.min) && x.min >= 10 && x.min <= 240 && x.min % 5 === 0)) E(p, `acts "${x?.name}" 시간 ${x?.min}은 5분 단위 10~240분`);
+        });
+        if (new Set(a.map((x) => x.min)).size !== a.length) E(p, "acts 시간이 겹쳐요 (할 거리마다 달라야 해요)");
+        if (!a.some((x) => x.min === p.stayMin)) E(p, `acts 중 하나는 stayMin(${p.stayMin}분)과 같아야 해요 (처음 고를 할 거리)`);
+      }
+    }
+    // 평소 대기(wait): { weekday, weekend } 0~120분 정수, 모르는 쪽은 null
+    if ("wait" in p) {
+      const w = p.wait, ok = (v) => v === null || (Number.isInteger(v) && v >= 0 && v <= 120);
+      if (!(w && typeof w === "object" && Object.keys(w).every((k) => k === "weekday" || k === "weekend") && ok(w.weekday ?? null) && ok(w.weekend ?? null))) E(p, "wait는 { weekday, weekend } 0~120분 (모르면 null)");
+      else if (w.weekday == null && w.weekend == null) W(p, "wait가 둘 다 비었어요 (모르면 칸을 빼요)");
+    }
     if (!(p.cost === null || (Number.isInteger(p.cost) && p.cost >= 0))) E(p, `cost ${p.cost}는 0 이상 정수나 null`);
     for (const k of ["open", "close", "lastOrder"]) if (p[k] != null && !isTime(p[k])) E(p, `${k} "${p[k]}"는 "HH:MM"`);
     if ((p.open == null) !== (p.close == null)) E(p, "open과 close는 둘 다 있거나 둘 다 null");

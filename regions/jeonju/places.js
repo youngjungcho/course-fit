@@ -403,7 +403,7 @@ const PLACES = [
   {
     id: "nambu-market", name: "전주 남부시장", type: "쇼핑",
     desc: "청년몰과 금·토 한옥마을 야시장",
-    stayMin: 50, cost: 0, open: "09:30", close: "23:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "09:30", close: "23:00", closedDays: [],
     dogRule: "야시장 반려동물 동반(카카오맵)",
     lat: 35.81278, lng: 127.14754,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -428,7 +428,7 @@ const PLACES = [
   {
     id: "moraenae-market", name: "모래내시장", type: "쇼핑",
     desc: "시민들이 장 보는 큰 전통시장",
-    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
     lat: 35.83356, lng: 127.14387,
     dog: null, stroller: true, stepFree: true, solo: null,
     station: null, bikeRack: null, evChargerMin: null, parking: true,
@@ -439,7 +439,7 @@ const PLACES = [
   {
     id: "sinjungang-market", name: "신중앙시장", type: "쇼핑",
     desc: "시내 가까운 전통시장",
-    stayMin: 40, cost: 0, open: "08:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 0, open: "08:00", close: "20:00", closedDays: [],
     lat: 35.82413, lng: 127.14348,
     dog: null, stroller: true, stepFree: true, solo: null,
     station: null, bikeRack: null, evChargerMin: null, parking: true,
@@ -565,7 +565,7 @@ const PLACES = [
   {
     id: "hanul-bapsang", name: "한울밥상", type: "식당",
     desc: "전라도 한상 정식",
-    stayMin: 50, cost: 12000, open: "10:30", close: "21:00", closedDays: ["수"],
+    stayMin: 60, cost: 12000, open: "10:30", close: "21:00", closedDays: ["수"],
     breaks: [["15:00","17:00"]], lastOrder: "20:20",
     lat: 35.81876, lng: 127.15499,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -613,7 +613,7 @@ const PLACES = [
   {
     id: "hyojamun", name: "효자문", type: "식당",
     desc: "갈비탕·불갈비",
-    stayMin: 50, cost: 16000, open: "10:30", close: "21:00", closedDays: ["월"],
+    stayMin: 70, cost: 16000, open: "10:30", close: "21:00", closedDays: ["월"],
     breaks: [["15:00","16:30"]],
     lat: 35.81955, lng: 127.14293,
     dog: null, stroller: true, stepFree: true, solo: null,
@@ -637,7 +637,7 @@ const PLACES = [
   {
     id: "yeonwamidang", name: "연와미당", type: "식당",
     desc: "한옥 갈비탕·한우 집",
-    stayMin: 60, cost: 17000, open: "08:00", close: "21:30", closedDays: [],
+    stayMin: 70, cost: 17000, open: "08:00", close: "21:30", closedDays: [],
     breaks: [["16:30","17:30"]], lastOrder: "20:30",
     babyChair: true,
     lat: 35.80446, lng: 127.12426,
@@ -650,7 +650,7 @@ const PLACES = [
   {
     id: "observatory-cafe", name: "전주한옥마을 전망대카페", type: "카페",
     desc: "한옥 지붕이 내려다보이는 루프탑 카페",
-    stayMin: 40, cost: 5500, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 5500, open: "09:00", close: "22:00", closedDays: [],
     hoursByDay: {"토":["09:00","23:00"],"일":["09:00","23:00"]},
     lat: 35.81779, lng: 127.15391,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -674,7 +674,7 @@ const PLACES = [
   {
     id: "chagyeong", name: "차경", type: "카페",
     desc: "한옥 창밖 정원을 보는 카페",
-    stayMin: 50, cost: 6800, open: "11:00", close: "20:00", closedDays: ["월"],
+    stayMin: 60, cost: 6800, open: "11:00", close: "20:00", closedDays: ["월"],
     hoursByDay: {"토":["10:30","21:00"],"일":["10:30","20:00"]},
     lat: 35.81668, lng: 127.15065,
     dog: false, stroller: true, stepFree: true, solo: null,
@@ -686,7 +686,7 @@ const PLACES = [
   {
     id: "halmeoni-somssi", name: "외할머니솜씨", type: "카페",
     desc: "흑임자 팥빙수 전통찻집",
-    stayMin: 40, cost: 11000, open: "11:00", close: "21:00", closedDays: [],
+    stayMin: 30, cost: 11000, open: "11:00", close: "21:00", closedDays: [],
     lastOrder: "20:00", hoursByDay: {"수":["11:00","18:00"],"목":["11:00","18:00"],"금":["11:00","20:30"]},
     babyChair: true,
     lat: 35.81268, lng: 127.15203,
@@ -699,7 +699,7 @@ const PLACES = [
   {
     id: "beans-gabaemong", name: "빈스인가배몽", type: "카페",
     desc: "한옥마을 참기름라떼 카페",
-    stayMin: 40, cost: 5500, open: "11:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 5500, open: "11:00", close: "18:00", closedDays: [],
     hoursByDay: {"토":["10:00","18:00"],"일":["10:00","18:00"]},
     lat: 35.81389, lng: 127.15212,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -711,7 +711,7 @@ const PLACES = [
   {
     id: "cafe-hanol", name: "카페 한올", type: "카페",
     desc: "한옥 정원 카페",
-    stayMin: 50, cost: 5500, open: "11:00", close: "23:00", closedDays: [],
+    stayMin: 60, cost: 5500, open: "11:00", close: "23:00", closedDays: [],
     lastOrder: "22:30",
     lat: 35.85070, lng: 127.12245,
     dog: null, stroller: true, stepFree: true, solo: null,

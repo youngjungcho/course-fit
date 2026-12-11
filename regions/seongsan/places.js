@@ -46,7 +46,7 @@ const PLACES = [
   {
     id: "pyoseon-beach", name: "표선해수욕장", type: "공원",
     desc: "넓은 백사장과 평온한 산책길",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     dogReview: true,
     lat: 33.32563, lng: 126.84241,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -369,7 +369,7 @@ const PLACES = [
   {
     id: "seongsan-jjamppong", name: "성산짬뽕", type: "식당",
     desc: "불향 짬뽕과 탕수육",
-    stayMin: 40, cost: 13000, open: "11:00", close: "14:10", closedDays: ["화"],
+    stayMin: 70, cost: 13000, open: "11:00", close: "14:10", closedDays: ["화"],
     strollerReview: true,
     lat: 33.46296, lng: 126.93159,
     dog: null, stroller: true, stepFree: null, solo: null,
@@ -506,7 +506,7 @@ const PLACES = [
   {
     id: "bomjuk", name: "성산봄죽칼국수 성산점", type: "식당",
     desc: "감귤면 보말칼국수",
-    stayMin: 50, cost: 15000, open: "07:00", close: "20:00", closedDays: ["일"],
+    stayMin: 40, cost: 15000, open: "07:00", close: "20:00", closedDays: ["일"],
     lastOrder: "19:30",
     breaks: [["15:20","17:00"]],
     lat: 33.47169, lng: 126.91711,
@@ -645,7 +645,7 @@ const PLACES = [
   {
     id: "katte-coffee", name: "까떼커피", type: "카페",
     desc: "바다 품은 오션뷰 카페",
-    stayMin: 50, cost: null, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: null, open: "09:00", close: "22:00", closedDays: [],
     hoursByDay: {"월":["09:00","19:30"]},
     lat: 33.32545, lng: 126.84243,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -668,7 +668,7 @@ const PLACES = [
   {
     id: "landing-coffee", name: "랜딩커피", type: "카페",
     desc: "에메랄드빛 바다 카페",
-    stayMin: 50, cost: 5500, open: "11:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 5500, open: "11:00", close: "18:00", closedDays: [],
     lastOrder: "17:30",
     lat: 33.43551, lng: 126.91890,
     dog: true, stroller: null, stepFree: null, solo: null,

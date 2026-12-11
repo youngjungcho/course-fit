@@ -20,7 +20,7 @@ const PLACES = [
   {
     id: "ihotewoo-beach", name: "이호테우해수욕장", type: "공원",
     desc: "바다 산책길과 노을",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     dogRule: "물에는 못 들어가요",
     lat: 33.49633, lng: 126.45539,
     dog: true, stroller: true, stepFree: null, solo: null,
@@ -32,7 +32,7 @@ const PLACES = [
   {
     id: "samyang-beach", name: "삼양해수욕장", type: "공원",
     desc: "검은모래와 노을이 있는 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.52550, lng: 126.58524,
     dog: null, stroller: null, stepFree: true, solo: null,
     station: "삼양해수욕장입구 정류장 걸어서 3분", bikeRack: null, evChargerMin: 3, parking: true,
@@ -350,7 +350,7 @@ const PLACES = [
   {
     id: "jamae-guksu", name: "자매국수", type: "식당",
     desc: "진한 국물의 고기국수",
-    stayMin: 50, cost: 10000, open: "09:00", close: "18:00", closedDays: [],
+    stayMin: 40, cost: 10000, open: "09:00", close: "18:00", closedDays: [],
     lastOrder: "17:50",
     breaks: [["14:30","16:10"]],
     babyChair: true,
@@ -402,7 +402,7 @@ const PLACES = [
   {
     id: "doldam-halmang", name: "돌담할망보말톳칼국수", type: "식당",
     desc: "제주 톳으로 만든 칼국수",
-    stayMin: 50, cost: 11000, open: "07:30", close: "19:00", closedDays: ["수"],
+    stayMin: 40, cost: 11000, open: "07:30", close: "19:00", closedDays: ["수"],
     lastOrder: "18:30",
     lat: 33.47887, lng: 126.47920,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -689,7 +689,7 @@ const PLACES = [
   {
     id: "muhwagwa", name: "무화과한입", type: "카페",
     desc: "아늑한 북카페",
-    stayMin: 40, cost: 6000, open: "12:00", close: "19:00", closedDays: ["일","월"],
+    stayMin: 60, cost: 6000, open: "12:00", close: "19:00", closedDays: ["일","월"],
     dogReview: true,
     lat: 33.51509, lng: 126.52741,
     dog: false, stroller: null, stepFree: null, solo: null,
@@ -715,7 +715,7 @@ const PLACES = [
   {
     id: "bintuji", name: "빈투지", type: "카페",
     desc: "바다 앞 빈티지 루프탑 카페",
-    stayMin: 50, cost: 7500, open: "10:00", close: "19:00", closedDays: [],
+    stayMin: 60, cost: 7500, open: "10:00", close: "19:00", closedDays: [],
     lastOrder: "18:30",
     lat: 33.51852, lng: 126.52849,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -727,7 +727,7 @@ const PLACES = [
   {
     id: "antoinette-yongdam", name: "앙뚜아네트 용담점", type: "카페",
     desc: "바다 앞 베이커리 카페",
-    stayMin: 50, cost: 8400, open: "08:00", close: "19:30", closedDays: [],
+    stayMin: 60, cost: 8400, open: "08:00", close: "19:30", closedDays: [],
     lastOrder: "19:20",
     babyChair: true,
     lat: 33.51609, lng: 126.50870,
@@ -740,7 +740,7 @@ const PLACES = [
   {
     id: "noeul-koji", name: "노을코지 용담해안로점", type: "카페",
     desc: "바닷길 카페",
-    stayMin: 50, cost: 6000, open: "10:00", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 6000, open: "10:00", close: "20:00", closedDays: [],
     lat: 33.51292, lng: 126.48448,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "공항초소 정류장 걸어서 2분", bikeRack: null, evChargerMin: 1, parking: null,

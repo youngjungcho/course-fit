@@ -20,7 +20,7 @@ const PLACES = [
   {
     id: "hamdeok-beach", name: "함덕해수욕장", type: "공원",
     desc: "맑은 바람과 푸른 파도의 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.54387, lng: 126.66834,
     dog: true, stroller: true, stepFree: null, solo: null,
     station: "함덕환승정류장(함덕해수욕장) 정류장 걸어서 4분", bikeRack: null, evChargerMin: 5, parking: true,
@@ -31,7 +31,7 @@ const PLACES = [
   {
     id: "gimnyeong-beach", name: "김녕해수욕장", type: "공원",
     desc: "에메랄드빛 바다와 평온한 쉼터",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.55689, lng: 126.76045,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "김녕해수욕장 정류장 걸어서 3분", bikeRack: null, evChargerMin: 7, parking: true,
@@ -42,7 +42,7 @@ const PLACES = [
   {
     id: "woljeong-beach", name: "월정리해수욕장", type: "공원",
     desc: "에메랄드빛 바다와 고운 모래",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.55606, lng: 126.79685,
     dog: true, stroller: true, stepFree: null, solo: null,
     station: "구좌중앙초등학교 정류장 걸어서 12분", bikeRack: null, evChargerMin: 3, parking: true,
@@ -368,7 +368,7 @@ const PLACES = [
   {
     id: "jaeyeon-sikdang", name: "재연식당", type: "식당",
     desc: "생선구이와 제육 정식",
-    stayMin: 50, cost: 10000, open: "10:00", close: "19:00", closedDays: ["일"],
+    stayMin: 60, cost: 10000, open: "10:00", close: "19:00", closedDays: ["일"],
     lat: 33.52619, lng: 126.85601,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "세화환승정류장(세화리) 정류장 걸어서 6분", bikeRack: null, evChargerMin: 1, parking: false,
@@ -393,7 +393,7 @@ const PLACES = [
   {
     id: "seonheul-bangju", name: "선흘방주할머니식당", type: "식당",
     desc: "제주 시골 콩국수와 두부전골",
-    stayMin: 50, cost: 12000, open: "10:00", close: "19:00", closedDays: ["일"],
+    stayMin: 70, cost: 12000, open: "10:00", close: "19:00", closedDays: ["일"],
     lastOrder: "18:20",
     breaks: [["14:20","15:00"]],
     lat: 33.48461, lng: 126.70040,
@@ -419,7 +419,7 @@ const PLACES = [
   {
     id: "halla-sikdang", name: "한라식당", type: "식당",
     desc: "바삭한 우럭 정식",
-    stayMin: 50, cost: 12000, open: "10:30", close: "20:00", closedDays: [],
+    stayMin: 60, cost: 12000, open: "10:30", close: "20:00", closedDays: [],
     lat: 33.55437, lng: 126.74868,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "김녕리 정류장 걸어서 2분", bikeRack: null, evChargerMin: 3, parking: null,
@@ -455,7 +455,7 @@ const PLACES = [
   {
     id: "mungae-jocheon", name: "문개항아리 조천본점", type: "식당",
     desc: "바다 앞 해물 칼국수",
-    stayMin: 50, cost: 16000, open: "09:30", close: "19:00", closedDays: [],
+    stayMin: 40, cost: 16000, open: "09:30", close: "19:00", closedDays: [],
     lastOrder: "18:00",
     babyChair: true,
     lat: 33.55353, lng: 126.64400,
@@ -555,7 +555,7 @@ const PLACES = [
   {
     id: "gommak", name: "곰막식당", type: "식당",
     desc: "회국수 전문점",
-    stayMin: 50, cost: 13000, open: "09:30", close: "20:00", closedDays: [],
+    stayMin: 40, cost: 13000, open: "09:30", close: "20:00", closedDays: [],
     lastOrder: "18:50",
     breaks: [["14:50","16:00"]],
     dogReview: true,
@@ -571,7 +571,7 @@ const PLACES = [
   {
     id: "delmundo", name: "델문도", type: "카페",
     desc: "함덕 바다 앞 오션뷰 카페",
-    stayMin: 50, cost: 7000, open: "06:00", close: "24:00", closedDays: [],
+    stayMin: 60, cost: 7000, open: "06:00", close: "24:00", closedDays: [],
     dogReview: true,
     strollerReview: true,
     lat: 33.54361, lng: 126.66873,
@@ -584,7 +584,7 @@ const PLACES = [
   {
     id: "miel-de-sehwa", name: "미엘드세화", type: "카페",
     desc: "바다 품은 아늑한 카페",
-    stayMin: 50, cost: 6500, open: "10:00", close: "18:00", closedDays: ["수"],
+    stayMin: 60, cost: 6500, open: "10:00", close: "18:00", closedDays: ["수"],
     lat: 33.52451, lng: 126.86186,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "해녀박물관 정류장 걸어서 5분", bikeRack: null, evChargerMin: 2, parking: true,
@@ -620,7 +620,7 @@ const PLACES = [
   {
     id: "cafe-hallasan", name: "카페한라산", type: "카페",
     desc: "바다 앞 빈티지 카페",
-    stayMin: 50, cost: 7500, open: "09:30", close: "21:00", closedDays: [],
+    stayMin: 60, cost: 7500, open: "09:30", close: "21:00", closedDays: [],
     lastOrder: "20:30",
     lat: 33.52472, lng: 126.86296,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -654,7 +654,7 @@ const PLACES = [
   {
     id: "yawon", name: "야원", type: "카페",
     desc: "제주 한옥과 옹기정원",
-    stayMin: 50, cost: 6000, open: "11:00", close: "18:00", closedDays: ["목"],
+    stayMin: 60, cost: 6000, open: "11:00", close: "18:00", closedDays: ["목"],
     lat: 33.46954, lng: 126.66499,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "세미마을 정류장 걸어서 1분", bikeRack: null, evChargerMin: 14, parking: null,
@@ -665,7 +665,7 @@ const PLACES = [
   {
     id: "bada-gimnyeong", name: "바다는김녕", type: "카페",
     desc: "바다 앞 브런치 카페",
-    stayMin: 50, cost: 5000, open: "09:00", close: "17:00", closedDays: [],
+    stayMin: 60, cost: 5000, open: "09:00", close: "17:00", closedDays: [],
     lastOrder: "16:30",
     dogReview: true,
     babyChair: true,
@@ -679,7 +679,7 @@ const PLACES = [
   {
     id: "cafe477", name: "카페477+", type: "카페",
     desc: "바다가 보이는 로컬 재료 카페",
-    stayMin: 50, cost: null, open: "10:00", close: "21:00", closedDays: [],
+    stayMin: 60, cost: null, open: "10:00", close: "21:00", closedDays: [],
     lat: 33.52699, lng: 126.85603,
     dog: null, stroller: null, stepFree: true, solo: null,
     station: "세화환승정류장(세화리) 정류장 걸어서 7분", bikeRack: null, evChargerMin: 1, parking: true,

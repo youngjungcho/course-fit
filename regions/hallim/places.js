@@ -20,7 +20,7 @@ const PLACES = [
   {
     id: "hyeopjae-beach", name: "협재해수욕장", type: "공원",
     desc: "에메랄드빛 바다와 고운 백사장",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 33.39375, lng: 126.23943,
     dog: true, stroller: true, stepFree: true, solo: null,
     station: "협재해수욕장 정류장 걸어서 2분", bikeRack: null, evChargerMin: 3, parking: null,
@@ -31,7 +31,7 @@ const PLACES = [
   {
     id: "geumneung-beach", name: "금능해수욕장", type: "공원",
     desc: "에메랄드빛 바다와 고요한 노을",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     dogRule: "물에는 못 들어가요",
     dogReview: true,
     strollerReview: true,
@@ -175,7 +175,7 @@ const PLACES = [
   {
     id: "su-udong", name: "수우동", type: "식당",
     desc: "바다 보며 먹는 자작냉우동",
-    stayMin: 60, cost: 14500, open: "10:30", close: "16:00", closedDays: ["화","수"],
+    stayMin: 40, cost: 14500, open: "10:30", close: "16:00", closedDays: ["화","수"],
     lastOrder: "15:40",
     dogRule: "소형견만, 유모차나 케이지에 넣어서",
     dogReview: true,
@@ -189,7 +189,7 @@ const PLACES = [
   {
     id: "hallim-kalguksu", name: "한림칼국수", type: "식당",
     desc: "제주 보말로 만든 칼국수",
-    stayMin: 50, cost: 11000, open: "08:00", close: "19:00", closedDays: ["수"],
+    stayMin: 40, cost: 11000, open: "08:00", close: "19:00", closedDays: ["수"],
     babyChair: true,
     lat: 33.41560, lng: 126.26152,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -201,7 +201,7 @@ const PLACES = [
   {
     id: "hyeopjae-haenyeo", name: "협재해녀의집", type: "식당",
     desc: "바다 보며 먹는 해산물과 해물라면",
-    stayMin: 60, cost: 12000, open: "10:00", close: "21:00", closedDays: ["월"],
+    stayMin: 40, cost: 12000, open: "10:00", close: "21:00", closedDays: ["월"],
     lat: 33.39886, lng: 126.24391,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: "협재리 정류장 걸어서 3분", bikeRack: null, evChargerMin: 5, parking: true,
@@ -212,7 +212,7 @@ const PLACES = [
   {
     id: "hyeopjae-kalguksu", name: "협재칼국수", type: "식당",
     desc: "진한 보말칼국수와 해물칼국수",
-    stayMin: 50, cost: 18000, open: "09:00", close: "20:00", closedDays: [],
+    stayMin: 40, cost: 18000, open: "09:00", close: "20:00", closedDays: [],
     lastOrder: "19:30",
     babyChair: true,
     lat: 33.39682, lng: 126.24446,
@@ -266,7 +266,7 @@ const PLACES = [
   {
     id: "vitamin-guksu", name: "비타민국수", type: "식당",
     desc: "제주 흑돼지 고기국수",
-    stayMin: 50, cost: 10000, open: "11:00", close: "21:30", closedDays: ["일"],
+    stayMin: 70, cost: 10000, open: "11:00", close: "21:30", closedDays: ["일"],
     breaks: [["15:00","17:00"]],
     hoursByDay: {"월":["11:00","15:00"],"수":["11:00","15:00"],"금":["11:00","15:00"]},
     lat: 33.41453, lng: 126.26367,
@@ -279,7 +279,7 @@ const PLACES = [
   {
     id: "deumdol", name: "듬돌", type: "식당",
     desc: "머릿고기·순대 국밥과 고기국수",
-    stayMin: 50, cost: 10000, open: "08:00", close: "21:00", closedDays: [],
+    stayMin: 40, cost: 10000, open: "08:00", close: "21:00", closedDays: [],
     lat: 33.39583, lng: 126.24241,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "협재해수욕장 정류장 걸어서 4분", bikeRack: null, evChargerMin: 6, parking: null,
@@ -317,7 +317,7 @@ const PLACES = [
   {
     id: "samdae-hyeopjae", name: "삼대국수회관 협재점", type: "식당",
     desc: "제주 고기국수와 돔베고기",
-    stayMin: 50, cost: 9000, open: "09:30", close: "21:00", closedDays: [],
+    stayMin: 40, cost: 9000, open: "09:30", close: "21:00", closedDays: [],
     hoursByDay: {"월":["09:00","20:00"]},
     babyChair: true,
     lat: 33.38341, lng: 126.23502,
@@ -330,7 +330,7 @@ const PLACES = [
   {
     id: "hyeopjae-sinuksu", name: "협재신국수", type: "식당",
     desc: "맑고 깊은 국물의 고기국수",
-    stayMin: 50, cost: 10000, open: "09:00", close: "18:30", closedDays: [],
+    stayMin: 40, cost: 10000, open: "09:00", close: "18:30", closedDays: [],
     babyChair: true,
     lat: 33.39520, lng: 126.24880,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -393,7 +393,7 @@ const PLACES = [
   {
     id: "geumneung-hoe", name: "금능포구횟집", type: "식당",
     desc: "제주식 한치물회",
-    stayMin: 50, cost: 16000, open: "09:00", close: "17:00", closedDays: [],
+    stayMin: 70, cost: 16000, open: "09:00", close: "17:00", closedDays: [],
     lastOrder: "16:30",
     lat: 33.39031, lng: 126.22860,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -520,7 +520,7 @@ const PLACES = [
   {
     id: "original-romance", name: "오리지날로맨스 협재", type: "카페",
     desc: "바다 앞 카페와 소금빵 아이스크림",
-    stayMin: 50, cost: 12000, open: "11:00", close: "17:00", closedDays: ["금", "토"],
+    stayMin: 30, cost: 12000, open: "11:00", close: "17:00", closedDays: ["금", "토"],
     strollerReview: true,
     lat: 33.40084, lng: 126.25045,
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -532,7 +532,7 @@ const PLACES = [
   {
     id: "be-my-guest", name: "비마이게스트", type: "카페",
     desc: "제주산 애플망고 빙수",
-    stayMin: 50, cost: 4500, open: "09:30", close: "17:30", closedDays: ["토"],
+    stayMin: 30, cost: 4500, open: "09:30", close: "17:30", closedDays: ["토"],
     lastOrder: "17:00",
     lat: 33.39799, lng: 126.24550,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -566,7 +566,7 @@ const PLACES = [
   {
     id: "cafe-imyeon", name: "카페이면", type: "카페",
     desc: "숲속 필터커피 카페",
-    stayMin: 50, cost: 7000, open: "10:00", close: "17:00", closedDays: ["토","일"],
+    stayMin: 60, cost: 7000, open: "10:00", close: "17:00", closedDays: ["토","일"],
     lat: 33.38859, lng: 126.22655,
     dog: null, stroller: false, stepFree: null, solo: null,
     station: "금능석물원 정류장 걸어서 5분", bikeRack: null, evChargerMin: 4, parking: true,
@@ -577,7 +577,7 @@ const PLACES = [
   {
     id: "biyangnol", name: "비양놀", type: "카페",
     desc: "바다 보는 루프탑 카페",
-    stayMin: 50, cost: 7000, open: "11:00", close: "19:00", closedDays: [],
+    stayMin: 60, cost: 7000, open: "11:00", close: "19:00", closedDays: [],
     lastOrder: "18:30",
     lat: 33.42898, lng: 126.26351,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -601,7 +601,7 @@ const PLACES = [
   {
     id: "tesiphon-cafe", name: "한형수정원 테쉬폰카페", type: "카페",
     desc: "정원과 예술이 있는 카페",
-    stayMin: 50, cost: 8000, open: "10:00", close: "18:00", closedDays: [],
+    stayMin: 60, cost: 8000, open: "10:00", close: "18:00", closedDays: [],
     lat: 33.39696, lng: 126.25022,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: "협재리 정류장 걸어서 8분", bikeRack: null, evChargerMin: 6, parking: null,
@@ -612,7 +612,7 @@ const PLACES = [
   {
     id: "slap-cafe", name: "슬랩", type: "카페",
     desc: "노을과 바다가 보이는 카페",
-    stayMin: 50, cost: 6500, open: "10:00", close: "21:00", closedDays: [],
+    stayMin: 60, cost: 6500, open: "10:00", close: "21:00", closedDays: [],
     dogReview: true,
     lat: 33.39481, lng: 126.24154,
     dog: true, stroller: null, stepFree: null, solo: null,

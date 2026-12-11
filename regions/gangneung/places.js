@@ -20,7 +20,7 @@ const PLACES = [
   {
     id: "anmok-beach", name: "안목해변", type: "공원",
     desc: "바다와 커피거리 산책길",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 37.77226, lng: 128.94828,
     dogRule: "물에는 못 들어가요, 앉은키 1m 넘는 대형견은 안 돼요",
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -32,7 +32,7 @@ const PLACES = [
   {
     id: "gyeongpo-beach", name: "경포해수욕장", type: "공원",
     desc: "넓은 백사장과 소나무 숲",
-    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 37.80341, lng: 128.91021,
     dogRule: "목줄 필수, 해수욕장 개장 땐 제한될 수 있어요",
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -56,7 +56,7 @@ const PLACES = [
   {
     id: "jeongdongjin-beach", name: "정동진 해변", type: "공원",
     desc: "바다와 기차가 만나는 해변",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     dogRule: "개장 기간엔 현장 안내 확인",
     dogReview: true,
     lat: 37.69136, lng: 129.03257,
@@ -69,7 +69,7 @@ const PLACES = [
   {
     id: "jumunjin-beach", name: "주문진해변", type: "공원",
     desc: "푸른 동해와 잔잔한 파도",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
     lat: 37.91058, lng: 128.81882,
     dogRule: "목줄 필수, 해수욕장 개장 땐 제한될 수 있어요",
     dog: true, stroller: true, stepFree: true, solo: null,
@@ -105,7 +105,7 @@ const PLACES = [
   {
     id: "sodol-trail", name: "소돌해안일주 산책로", type: "공원",
     desc: "바위 해안을 따라 걷는 길",
-    stayMin: 40, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 30, cost: 0, open: null, close: null, closedDays: [],
     lat: 37.90570, lng: 128.83020,
     dog: true, stroller: null, stepFree: null, solo: null,
     station: null, bikeRack: null, evChargerMin: 2, parking: null,
@@ -229,7 +229,7 @@ const PLACES = [
   {
     id: "jungang-market", name: "강릉중앙시장", type: "쇼핑",
     desc: "먹거리 많은 강릉 대표 시장",
-    stayMin: 50, cost: 0, open: null, close: null, closedDays: [],
+    stayMin: 60, cost: 0, open: null, close: null, closedDays: [],
     lat: 37.75400, lng: 128.89863,
     dog: null, stroller: null, stepFree: true, solo: null,
     station: null, bikeRack: null, evChargerMin: 2, parking: null,
@@ -324,7 +324,7 @@ const PLACES = [
   {
     id: "geumseong-haejang", name: "금성해장국", type: "식당",
     desc: "담백한 한우 소머리국밥",
-    stayMin: 40, cost: 8000, open: "07:00", close: "19:00", closedDays: ["월"],
+    stayMin: 70, cost: 8000, open: "07:00", close: "19:00", closedDays: ["월"],
     lat: 37.74968, lng: 128.89177,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: null, bikeRack: null, evChargerMin: 3, parking: null,
@@ -388,7 +388,7 @@ const PLACES = [
   {
     id: "bossanova", name: "보사노바 커피로스터스 강릉점", type: "카페",
     desc: "안목 바다 앞 카페",
-    stayMin: 50, cost: 6000, open: "07:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 6000, open: "07:00", close: "22:00", closedDays: [],
     lastOrder: "21:30",
     lat: 37.77204, lng: 128.94784,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -411,7 +411,7 @@ const PLACES = [
   {
     id: "santorini-anmok", name: "산토리니 강릉안목본점", type: "카페",
     desc: "안목 바다 핸드드립",
-    stayMin: 50, cost: 5000, open: "09:00", close: "22:00", closedDays: [],
+    stayMin: 60, cost: 5000, open: "09:00", close: "22:00", closedDays: [],
     lastOrder: "21:30",
     lat: 37.77074, lng: 128.95012,
     dog: null, stroller: null, stepFree: null, solo: null,
@@ -423,7 +423,7 @@ const PLACES = [
   {
     id: "got-bakery", name: "곳베이커리", type: "카페",
     desc: "바다 옆 디저트 카페",
-    stayMin: 50, cost: 6500, open: "09:00", close: "21:00", closedDays: [],
+    stayMin: 60, cost: 6500, open: "09:00", close: "21:00", closedDays: [],
     lat: 37.84338, lng: 128.87263,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: null, bikeRack: null, evChargerMin: 5, parking: null,
@@ -471,7 +471,7 @@ const PLACES = [
   {
     id: "poipu", name: "포이푸", type: "카페",
     desc: "이국적인 바다 카페",
-    stayMin: 50, cost: null, open: "08:30", close: "24:00", closedDays: [],
+    stayMin: 60, cost: null, open: "08:30", close: "24:00", closedDays: [],
     dogReview: true,
     lat: 37.84160, lng: 128.87480,
     dog: true, stroller: null, stepFree: null, solo: null,
@@ -483,7 +483,7 @@ const PLACES = [
   {
     id: "suerte", name: "수에르테", type: "카페",
     desc: "정동진 바다 브런치 카페",
-    stayMin: 50, cost: 7000, open: "10:00", close: "21:00", closedDays: [],
+    stayMin: 60, cost: 7000, open: "10:00", close: "21:00", closedDays: [],
     lat: 37.68621, lng: 129.03993,
     dog: null, stroller: null, stepFree: null, solo: null,
     station: null, bikeRack: null, evChargerMin: 3, parking: true,
@@ -679,7 +679,7 @@ const PLACES = [
   {
     id: "silbi-fish", name: "실비생선구이 본점 큰집", type: "식당",
     desc: "40년 전통 생선구이",
-    stayMin: 50, cost: 13000, open: "07:00", close: "21:00", closedDays: [],
+    stayMin: 70, cost: 13000, open: "07:00", close: "21:00", closedDays: [],
     dogRule: "전화 확인",
     dogReview: true,
     lat: 37.88884, lng: 128.82821,
@@ -704,7 +704,7 @@ const PLACES = [
   {
     id: "gangneung-bulgogi", name: "강릉불고기 초당점", type: "식당",
     desc: "파 듬뿍 한우 불고기",
-    stayMin: 60, cost: 20000, open: "10:00", close: "20:30", closedDays: [],
+    stayMin: 70, cost: 20000, open: "10:00", close: "20:30", closedDays: [],
     lastOrder: "19:30",
     breaks: [["15:00","17:00"]],
     babyChair: true,
@@ -718,7 +718,7 @@ const PLACES = [
   {
     id: "jumunjin-makguksu", name: "주문진막국수", type: "식당",
     desc: "수육과 막국수",
-    stayMin: 40, cost: 12000, open: "09:00", close: "20:00", closedDays: [],
+    stayMin: 70, cost: 12000, open: "09:00", close: "20:00", closedDays: [],
     lastOrder: "19:00",
     lat: 37.90417, lng: 128.82209,
     dog: null, stroller: null, stepFree: true, solo: null,
