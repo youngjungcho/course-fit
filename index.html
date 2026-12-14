@@ -534,10 +534,12 @@ const track = (name, params = {}) => gtag("event", name, params);
 <script src="regions.js?v=20261128b"></script>
 <script>
 // ----- 지역: 고른 지역의 자료만 화면 안에서 불러와요 (지역을 바꿔도 새로고침하지 않아요) -----
-const REGION_VERSION = "20261214a";
+const REGION_VERSION = "20261214b";
 let REGION = null, PLACES = [], STARTS = [], COASTLINE = [], TRAVEL = {}, INLAND_NORTH = false;
 // 근처 축제·행사 (regions/<id>/festivals.js, 없으면 빈 목록). FESTIVALS_AT = 관광공사에서 받은 날
 let FESTIVALS = [], FESTIVALS_AT = null;
+// 지역 여행 혜택 (regions/benefits.js 한 파일에 모든 지역, 없거나 깨져도 빈 목록). BENEFITS_AT = 공식 안내를 읽은 날
+let BENEFITS = [], BENEFITS_AT = null, benefitsLoad = null;
 // 지역마다 달라지는 목록 (applyRegion에서 다시 만들어요)
 let HUBS = [], ENDS = [], ZONES = [], TRAVEL_INDEX = {}, NO_DATA_YET = {};
 const regionCache = {};
@@ -545,7 +547,9 @@ async function loadRegionData(id) {
   if (regionCache[id]) return regionCache[id];
   const get = async (f) => { const r = await fetch(`regions/${id}/${f}?v=${REGION_VERSION}`); if (!r.ok) throw new Error(f); return r.text(); };
   // 축제 파일은 없어도 돼요 (아직 안 받은 지역)
-  const [places, travel, fest] = await Promise.all([get("places.js"), get("travel.js"), get("festivals.js").catch(() => "")]);
+  benefitsLoad ??= fetch(`regions/benefits.js?v=${REGION_VERSION}`).then((r) => r.ok ? r.text() : "").catch(() => "")
+    .then((t) => { try { ({ BENEFITS, BENEFITS_AT } = new Function(t + "\n;return { BENEFITS: typeof BENEFITS !== 'undefined' ? BENEFITS : [], BENEFITS_AT: typeof BENEFITS_AT !== 'undefined' ? BENEFITS_AT : null };")()); } catch { /* 혜택 파일이 깨져도 코스는 짜요 */ } });
+  const [places, travel, fest] = await Promise.all([get("places.js"), get("travel.js"), get("festivals.js").catch(() => ""), benefitsLoad]);
   const data = new Function(places + "\n" + travel + "\n;return { PLACES, STARTS, COASTLINE, TRAVEL, INLAND_NORTH: typeof INLAND_NORTH !== 'undefined' && INLAND_NORTH };")();
   try { Object.assign(data, new Function(fest + "\n;return { FESTIVALS: typeof FESTIVALS !== 'undefined' ? FESTIVALS : [], FESTIVALS_AT: typeof FESTIVALS_AT !== 'undefined' ? FESTIVALS_AT : null };")()); } catch { /* 축제 파일이 깨져도 코스는 짜요 */ }
   return (regionCache[id] = data);
@@ -1830,6 +1834,20 @@ function festivalChip(stops) {
     <a class="fest-map" href="https://map.kakao.com/?q=${encodeURIComponent(x.f.name)}" target="_blank" rel="noopener" data-fest="${esc(x.f.id)}">지도에서 보기</a></p>`).join("")}
     <p class="fest-src">자료: 한국관광공사 행사 정보${FESTIVALS_AT ? `(${Number(FESTIVALS_AT.slice(5, 7))}월 ${Number(FESTIVALS_AT.slice(8))}일 받음)` : ""}. 일정·장소가 바뀔 수 있으니 가기 전에 주최 측 안내를 확인해 주세요. 코스에는 넣지 않았어요.</p></div></details>`;
 }
+// 이 지역 여행 혜택: 고른 날짜가 회차의 여행 기간 안이고, 아직 신청을 받을 때만 (마감이면 안 보여요)
+function benefitsNow() {
+  return BENEFITS.filter((b) => b.region === REGION.id && b.status !== "마감")
+    .map((b) => ({ b, round: (b.rounds ?? []).find((r) => r.from <= state.date && state.date <= r.to) }))
+    .filter((x) => x.round);
+}
+function benefitChip() {
+  const now = benefitsNow();
+  if (!now.length) return "";
+  return `<details class="chip-box benefit"><summary>${em("💸")} 이날 받을 수 있는 여행 혜택</summary><div class="chip-body">${now.map(({ b, round }) => `
+    <p class="fest-item"><b>${esc(b.name)}</b> · ${esc(b.town)}<br><small>지역 여행 경비의 절반(50%)을 지원하는 사업이에요. ${esc(round.n)} 여행 기간 ${festDays(round)}${b.status ? ` · ${esc(b.status)}` : ""}</small>
+    <a class="fest-map benefit-link" href="${esc(b.url)}" target="_blank" rel="noopener">공식 안내·신청 보기</a></p>`).join("")}
+    <p class="fest-src">여행 전에 꼭 미리 신청해야 하고, 사는 곳(주민등록 주소)과 가까운 지역은 신청할 수 없어요. 자료: 한국관광공사 대한민국 구석구석${BENEFITS_AT ? `(${Number(BENEFITS_AT.slice(5, 7))}월 ${Number(BENEFITS_AT.slice(8))}일 확인)` : ""}. 회차·마감이 자주 바뀌니 공식 안내를 확인해 주세요.</p></div></details>`;
+}
 function detourOf(c) {
   const start = startPoint(), pts = c.stops.map((s) => s.place);
   const len = pts.reduce((sum, p, i) => sum + kmBetween(i ? pts[i - 1] : start, p), 0);
@@ -2699,6 +2717,7 @@ function renderResult() {
         <details class="chip-box wx" id="weather" role="status" hidden><summary></summary><div class="chip-body"></div></details>
         ${notices.length ? `<details class="chip-box notice"><summary>${em(notices[0].icon)} ${early ? `<b class="wx-flag">${leftHM} 남아요</b> · ` : ""}확인할 점 ${notices.length}개</summary><div class="chip-body">${notices.map((n) => `<p class="${n.cls ?? "caution"}">${n.text}</p>`).join("")}</div></details>` : ""}
         ${festivalChip(stops)}
+        ${stops.length ? benefitChip() : ""}
       </div>
       ${state.skip.length ? `<p class="skipped">뺀 곳: ${state.skip.map((id) => esc(PLACES.find((p) => p.id === id).name)).join(", ")} <button class="link" id="unskip">다시 넣기</button></p>` : ""}
       </div><div class="r-map"><div class="map" id="map" role="region" aria-label="코스 지도"></div>${stops.length ? `<p class="map-legend" aria-hidden="true">${[...new Set([...[...stops.map((s) => s.move), ...(back ? [back] : [])].map(legKind), ...(stops.some((s) => s.move?.plan) || back?.plan ? ["walk"] : [])])].map((k) => `<span><b>${LEG_MARK[k]}</b> ${LEG_STYLE[k].label}</span>`).join("")}${stops.some((s) => s.move?.plan) || back?.plan ? `<span>🚏 정류장</span>` : ""}<span>· 곧은 선이라 실제 길과 달라요</span></p>` : ""}</div><div class="r-rest">
@@ -2771,7 +2790,9 @@ function renderResult() {
   // 할 거리 고르기: 고른 할 거리의 시간으로 머무는 시간을 바꿔요 (규칙에 안 맞으면 이유를 알려 줘요)
   // 축제 칩: 펼치거나 지도를 누르면 세어 봐요
   screen.querySelector(".chip-box.fest")?.addEventListener("toggle", (e) => { if (e.target.open) track("festival_view", { region: REGION.id }); });
-  screen.querySelectorAll(".fest-map").forEach((a) => { a.onclick = () => track("festival_open", { region: REGION.id }); });
+  screen.querySelectorAll(".fest-map:not(.benefit-link)").forEach((a) => { a.onclick = () => track("festival_open", { region: REGION.id }); });
+  screen.querySelector(".chip-box.benefit")?.addEventListener("toggle", (e) => { if (e.target.open) track("benefit_view", { region: REGION.id }); });
+  screen.querySelectorAll(".benefit-link").forEach((a) => { a.onclick = () => track("benefit_open", { region: REGION.id }); });
   screen.querySelectorAll(".act").forEach((b) => { b.onclick = () => {
     const i = Number(b.dataset.i), p = order[i], m = Number(b.dataset.m);
     if (m === stayOf(p)) return;
