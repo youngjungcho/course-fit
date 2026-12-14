@@ -146,6 +146,12 @@
   .install .choice { min-height: 56px; }
   .example { display: block; margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); text-decoration: none; }
   .ex-label { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .examples { margin: 0 0 18px; }
+  .examples .example { margin-bottom: 0; }
+  .ex-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 8px; margin: 0 0 2px; }
+  .ex-tabs::-webkit-scrollbar { display: none; }
+  .ex-tab { flex: none; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .ex-tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
   .ex-title { display: block; font-size: 17px; }
   .ex-sub { display: block; color: var(--muted); font-size: 14px; }
   .ex-stops { list-style: none; margin: 10px 0; padding: 0 0 0 12px; border-left: 2px dashed var(--accent); display: grid; gap: 4px; font-size: 15px; }
@@ -351,6 +357,10 @@
   .chip-body { padding: 0 12px 10px; }
   .chip-body .caution, .chip-body .left-time { margin: 0 0 8px; }
   .wx-flag { color: var(--warn); }
+  .fest-item { margin: 0 0 10px; line-height: 1.45; }
+  .fest-item small { color: var(--muted); font-size: 13px; }
+  .fest-map { display: inline-block; margin-top: 2px; font-size: 13px; color: var(--accent); }
+  .fest-src { margin: 0; font-size: 12px; color: var(--muted); }
   .wx-line small { color: var(--muted); font-size: 13px; }
   .wx-tip { margin: 8px 0 0; color: var(--warn); font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .wx-tip .ghost { flex: 0 0 auto; min-height: 40px; padding: 0 12px; font-size: 14px; color: var(--text); }
@@ -524,21 +534,26 @@ const track = (name, params = {}) => gtag("event", name, params);
 <script src="regions.js?v=20261128b"></script>
 <script>
 // ----- 지역: 고른 지역의 자료만 화면 안에서 불러와요 (지역을 바꿔도 새로고침하지 않아요) -----
-const REGION_VERSION = "20261211b";
+const REGION_VERSION = "20261214a";
 let REGION = null, PLACES = [], STARTS = [], COASTLINE = [], TRAVEL = {}, INLAND_NORTH = false;
+// 근처 축제·행사 (regions/<id>/festivals.js, 없으면 빈 목록). FESTIVALS_AT = 관광공사에서 받은 날
+let FESTIVALS = [], FESTIVALS_AT = null;
 // 지역마다 달라지는 목록 (applyRegion에서 다시 만들어요)
 let HUBS = [], ENDS = [], ZONES = [], TRAVEL_INDEX = {}, NO_DATA_YET = {};
 const regionCache = {};
 async function loadRegionData(id) {
   if (regionCache[id]) return regionCache[id];
   const get = async (f) => { const r = await fetch(`regions/${id}/${f}?v=${REGION_VERSION}`); if (!r.ok) throw new Error(f); return r.text(); };
-  const [places, travel] = await Promise.all([get("places.js"), get("travel.js")]);
+  // 축제 파일은 없어도 돼요 (아직 안 받은 지역)
+  const [places, travel, fest] = await Promise.all([get("places.js"), get("travel.js"), get("festivals.js").catch(() => "")]);
   const data = new Function(places + "\n" + travel + "\n;return { PLACES, STARTS, COASTLINE, TRAVEL, INLAND_NORTH: typeof INLAND_NORTH !== 'undefined' && INLAND_NORTH };")();
+  try { Object.assign(data, new Function(fest + "\n;return { FESTIVALS: typeof FESTIVALS !== 'undefined' ? FESTIVALS : [], FESTIVALS_AT: typeof FESTIVALS_AT !== 'undefined' ? FESTIVALS_AT : null };")()); } catch { /* 축제 파일이 깨져도 코스는 짜요 */ }
   return (regionCache[id] = data);
 }
 function applyRegion(region, data) {
   REGION = region;
   ({ PLACES, STARTS, COASTLINE, TRAVEL, INLAND_NORTH } = data);
+  FESTIVALS = data.FESTIVALS ?? []; FESTIVALS_AT = data.FESTIVALS_AT ?? null;
   // 타고 떠나는 곳: 지역의 기본(역·공항, STARTS id "airport")과 더 있는 곳(REGION.extraHubs)
   HUBS = [{ id: "airport", start: "airport", ...REGION.hub }, ...(REGION.extraHubs ?? [])];
   ENDS = [
@@ -882,23 +897,73 @@ function renderWho(askSize = false) {
 }
 
 const DOG_TRANSIT = `버스·지하철은 보통 반려견을 이동장에 넣어야 탈 수 있어요. 이동장에 들어가지 않는 큰 개와 다닌다면 "자차·렌터카"나 "상관없어요"(택시·차)를 골라 주세요.`;
-// 첫 화면 예시 코스: 처음 온 사람에게 "이런 결과가 나와요"를 먼저 보여 줘요.
-// 실제로 짠 코스예요 (애월·반려견(작은 개)·뚜벅이·토요일 10시·6시간·1명 5만 원). 장소나 코스 짜는 규칙이 바뀌면 다시 뽑아요
-const EXAMPLE = {
-  title: "제주 애월 · 반려견(작은 개)이랑 · 뚜벅이", sub: "토요일 10시 출발 · 6시간 · 1명 5만 원",
-  q: "region=aewol&who=dog&dog=small&how=walk&from=aewol&time=10%3A00&hours=6&budget=50000",
-  // 바꿀 때는 이 조건으로 실제 코스를 띄워 보고 그대로 옮겨요 (2026-12-11 확인, 12월 12일 토요일 기준)
-  stops: [["10:12", "쇼핑", "라이프워크 메가스토어 애월점"], ["11:30", "식당", "단소 (점심)"], ["12:47", "카페", "트라이브"],
-    ["13:40", "공원", "한담해안산책로"], ["14:28", "공원", "곽지해수욕장"]],
-  foot: "5곳 · 버스·걷기 이동 · 1명 약 36,000원"
-};
-function exampleCard() {
-  return `<a class="example" id="example" href="?${EXAMPLE.q}&date=${nextSaturday()}&step=3">
-    <span class="ex-label">이렇게 짜 드려요 · 예시</span>
-    <b class="ex-title">${EXAMPLE.title}</b><span class="ex-sub">${EXAMPLE.sub}</span>
-    <ol class="ex-stops">${EXAMPLE.stops.map(([t, type, name]) => `<li><span class="ex-time">${t}</span>${em(TYPE_ICON[type] ?? "📍")} ${esc(name)}</li>`).join("")}</ol>
-    <span class="ex-foot">${EXAMPLE.foot}<span class="ex-go">이 코스 열어 보기 →</span></span>
+// 첫 화면 추천 코스 모음: 처음 온 사람에게 "이런 결과가 나와요"를 여러 상황으로 보여 줘요.
+// 조건(q·title·sub)은 사람이 정하고, stops·foot·checked는 tools/examples.js가 실제로 코스를 짜서 채워요.
+// 장소나 코스 짜는 규칙이 바뀌면 bash tools/ci-check.sh가 다시 맞춰요 (손으로 고치지 않아요)
+// <추천 코스 시작>
+const EXAMPLES = [
+  { id: "dog", emoji: "🐶", tab: "반려견", title: "제주 애월 · 반려견(작은 개)이랑 · 뚜벅이", sub: "토요일 10시 출발 · 6시간 · 1명 5만 원",
+    q: "region=aewol&who=dog&dog=small&how=walk&from=aewol&time=10%3A00&hours=6&budget=50000",
+    stops: [["10:12", "쇼핑", "라이프워크 메가스토어 애월점"], ["11:30", "식당", "단소 (점심)"], ["12:47", "카페", "트라이브"], ["13:40", "공원", "한담해안산책로"], ["14:28", "공원", "곽지해수욕장"]],
+    foot: "5곳 · 버스·걷기 이동 · 1명 약 36,000원", checked: "2026-12-19" },
+  { id: "glow", emoji: "🌅", tab: "노을", title: "제주 한림·협재 · 노을까지 보기 · 자차", sub: "토요일 11시 출발 · 해 질 때까지 · 1명 10만 원",
+    q: "region=hallim&who=group&how=car&from=hyeopjae&time=11%3A00&hours=6&budget=100000&glow=1",
+    stops: [["11:30", "식당", "정직한돈 협재직영점 (점심)"], ["13:00", "볼거리", "제주월령리 선인장군락"], ["13:48", "볼거리", "금능석물원"], ["14:55", "공원", "금능해수욕장"], ["15:42", "카페", "슬랩"], ["17:00", "공원", "협재해수욕장 (노을)"]],
+    foot: "6곳 · 차로 이동 · 1명 약 46,000원", checked: "2026-12-19" },
+  { id: "rain", emoji: "☔", tab: "비 오는 날", title: "부산 서면 출발 · 실내 위주 · 지하철·버스", sub: "토요일 10시 출발 · 6시간 · 1명 5만 원",
+    q: "region=busan&who=group&how=walk&from=seomyeon&time=10%3A00&hours=6&budget=50000&area=indoor",
+    stops: [["10:03", "카페", "블랙업커피 서면본점"], ["11:30", "식당", "본전돼지국밥 (점심)"], ["12:25", "쇼핑", "보수동책방골목"], ["13:11", "볼거리", "부산근현대역사관 본관"], ["14:08", "쇼핑", "국제시장"]],
+    foot: "5곳 · 지하철·버스·걷기 이동 · 1명 약 20,000원", checked: "2026-12-19" },
+  { id: "kid", emoji: "👶", tab: "아기랑", title: "강릉 경포 · 아기랑(유모차) · 자차", sub: "토요일 10시 출발 · 6시간 · 1명 10만 원",
+    q: "region=gangneung&who=kid&gear=stroller&how=car&from=gyeongpo&time=10%3A00&hours=6&budget=100000",
+    stops: [["10:07", "공원", "허균허난설헌기념공원"], ["11:30", "식당", "동화가든 (점심)"], ["12:41", "공원", "경포대"], ["13:21", "카페", "서원커피랩"], ["14:17", "볼거리", "오죽헌"]],
+    foot: "5곳 · 차로 이동 · 1명 약 24,000원", checked: "2026-12-19" },
+  { id: "senior", emoji: "🧓", tab: "어르신", title: "경주 황리단길 · 걸음이 느린 어르신과 · 자차", sub: "토요일 10시 출발 · 6시간 · 1명 10만 원",
+    q: "region=gyeongju&who=wheel&mob=senior&how=car&from=hwangnidan&time=10%3A00&hours=6&budget=100000",
+    stops: [["10:07", "볼거리", "첨성대"], ["10:45", "볼거리", "국립경주박물관"], ["12:23", "식당", "이풍녀구로쌈밥 (점심)"], ["13:31", "공원", "오릉"], ["14:08", "볼거리", "교촌마을"]],
+    foot: "5곳 · 차로 이동 · 1명 약 18,000원", checked: "2026-12-19" },
+  { id: "solo", emoji: "🍜", tab: "혼자 맛집", title: "전주 한옥마을 · 혼자 · 맛집 위주", sub: "토요일 10시 출발 · 6시간 · 5만 원 · 걷기·택시",
+    q: "region=jeonju&who=solo&how=any&people=1&from=hanok&time=10%3A00&hours=6&budget=50000&taste=food",
+    stops: [["10:05", "볼거리", "전주한옥마을"], ["11:38", "식당", "한울밥상 (점심)"], ["12:47", "쇼핑", "신중앙시장"], ["13:55", "볼거리", "전동성당"], ["14:31", "카페", "차경"]],
+    foot: "5곳 · 걷기·택시 이동 · 1명 약 27,000원", checked: "2026-12-19" }
+];
+// <추천 코스 끝>
+let exampleAt = 0; // 지금 보여 주는 추천 코스 (탭)
+function exampleCard(ex = EXAMPLES[exampleAt]) {
+  return `<a class="example" id="example" href="?${ex.q}&date=${nextSaturday()}&step=3" data-ex="${ex.id}">
+    <b class="ex-title">${ex.title}</b><span class="ex-sub">${ex.sub}</span>
+    <ol class="ex-stops">${ex.stops.map(([t, type, name]) => `<li><span class="ex-time">${t}</span>${em(TYPE_ICON[type] ?? "📍")} ${esc(name)}</li>`).join("")}</ol>
+    <span class="ex-foot">${ex.foot}<span class="ex-go">이 코스 열어 보기 →</span></span>
   </a>`;
+}
+// 추천 코스 모음: 위의 탭으로 상황을 고르면 아래 카드가 바뀌어요
+function examplesBox() {
+  const list = EXAMPLES.filter((ex) => ex.stops.length);
+  if (!list.length) return "";
+  if (!list.includes(EXAMPLES[exampleAt])) exampleAt = EXAMPLES.indexOf(list[0]);
+  return `<section class="examples" aria-labelledby="exHead">
+    <p class="ex-label" id="exHead">이렇게 짜 드려요 · 추천 코스</p>
+    <div class="ex-tabs" role="tablist" aria-label="추천 코스 상황">${list.map((ex) => { const i = EXAMPLES.indexOf(ex), on = i === exampleAt;
+      return `<button class="ex-tab" role="tab" id="exTab-${ex.id}" aria-selected="${on}" aria-controls="exPanel" tabindex="${on ? 0 : -1}" data-i="${i}">${em(ex.emoji)} ${ex.tab}</button>`; }).join("")}</div>
+    <div id="exPanel" role="tabpanel" aria-labelledby="exTab-${EXAMPLES[exampleAt].id}">${exampleCard()}</div>
+  </section>`;
+}
+function bindExamples() {
+  const tabs = [...document.querySelectorAll(".ex-tab")];
+  const show = (b, focus) => {
+    exampleAt = Number(b.dataset.i);
+    tabs.forEach((t) => { const on = t === b; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    const panel = document.getElementById("exPanel");
+    panel.innerHTML = exampleCard(); panel.setAttribute("aria-labelledby", b.id);
+    if (focus) b.focus();
+    track("example_tab", { ex: EXAMPLES[exampleAt].id });
+  };
+  tabs.forEach((b, k) => {
+    b.onclick = () => show(b);
+    // 왼쪽·오른쪽 화살표로 탭을 옮겨요
+    b.onkeydown = (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); show(tabs[(k + d + tabs.length) % tabs.length], true); } };
+  });
+  document.getElementById("exPanel")?.addEventListener("click", (e) => { if (e.target.closest(".example")) track("example_open", { ex: EXAMPLES[exampleAt].id }); });
 }
 // 다가오는 토요일 (오늘이 토요일이면 다음 주 토요일)
 function nextSaturday() {
@@ -912,7 +977,7 @@ const courseSlug = (r) => r.area === "제주" ? `jeju-${r.id === "jejusi" ? "cit
 const AREA_ICON = { 제주: "🍊", 강원: "🌊", 부산: "🌉", 경북: "🏯", 전북: "🏮" };
 function renderRegion() {
   screen.innerHTML = `<section class="hero"><p class="hero-kicker">잠깐 멈춰 가는 하루</p><h1>어디로 가요?</h1><p class="sub">지역을 고르면 누구랑, 어떻게 가는지에 맞춰 하루 코스를 짜 드려요.</p><ul class="hero-points"><li>${em("🕐")} 운영시간·쉬는 날까지 따져요</li><li>${em("🚌")} 버스 번호·이동 시간</li><li>${em("💰")} 1명 비용 계산</li></ul><svg class="hero-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q50 8 100 22 T200 22 T300 22 T400 22 V40 H0Z"/></svg></section>
-    <div class="pick-grid${seenCourse() ? " seen" : ""}"><aside class="pick-side">${exampleCard()}</aside><div class="pick-main">
+    <div class="pick-grid${seenCourse() ? " seen" : ""}"><aside class="pick-side">${examplesBox()}</aside><div class="pick-main">
     <input class="search" id="regionSearch" type="search" placeholder="지역 찾기 (예: 부산, 애월)" aria-label="지역 찾기" autocomplete="off" enterkeyhint="search">
     <div id="regionList" aria-live="polite"></div>
     ${navigator.onLine ? "" : `<p class="caution">인터넷이 연결되어 있지 않아요. 전에 열어 본 지역만 열 수 있어요.</p>`}
@@ -922,7 +987,7 @@ function renderRegion() {
     </div></div>`;
   drawInstall();
   bindFoot();
-  document.getElementById("example")?.addEventListener("click", () => track("example_open"));
+  bindExamples();
   const input = document.getElementById("regionSearch"), box = document.getElementById("regionList");
   const draw = () => {
     const w = input.value.replace(/\s/g, "");
@@ -1746,6 +1811,25 @@ function courseFrom(places, pool) {
 
 // 왔던 길을 되돌아가는 정도: 지나간 직선 거리 ÷ 같은 장소를 가장 짧게 도는 거리 (1이면 군더더기 없음)
 const kmBetween = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos(a.lat * Math.PI / 180));
+// 이날 코스 근처에서 열리는 축제·행사: 코스 장소 가운데 가장 가까운 곳이 5km 안인 것, 가까운 순으로 3개까지
+const FEST_KM = 5, FEST_MAX = 3;
+function festivalsNear(stops) {
+  if (!FESTIVALS.length || !stops.length) return [];
+  return FESTIVALS.filter((f) => f.from <= state.date && state.date <= f.to && f.lat !== null)
+    .map((f) => stops.map((s) => ({ f, place: s.place, km: kmBetween(s.place, f) })).sort((a, b) => a.km - b.km)[0])
+    .filter((x) => x.km <= FEST_KM).sort((a, b) => a.km - b.km).slice(0, FEST_MAX);
+}
+// "12월 1일 ~ 1월 31일" (하루짜리면 하루만)
+const festDays = (f) => { const d = (x) => `${Number(x.slice(5, 7))}월 ${Number(x.slice(8))}일`; return f.from === f.to ? d(f.from) : `${d(f.from)} ~ ${d(f.to)}`; };
+function festivalChip(stops) {
+  const near = festivalsNear(stops);
+  if (!near.length) return "";
+  const kmText = (x) => x.km < 1 ? "1km 안" : `약 ${x.km.toFixed(1).replace(/\.0$/, "")}km`;
+  return `<details class="chip-box fest"><summary>${em("🎉")} 이날 근처 축제·행사 ${near.length}개</summary><div class="chip-body">${near.map((x) => `
+    <p class="fest-item"><b>${esc(x.f.name)}</b><br><small>${festDays(x.f)} · ${esc(x.place.name)}에서 ${kmText(x)}${x.f.addr ? ` · ${esc(x.f.addr)}` : ""}</small>
+    <a class="fest-map" href="https://map.kakao.com/?q=${encodeURIComponent(x.f.name)}" target="_blank" rel="noopener" data-fest="${esc(x.f.id)}">지도에서 보기</a></p>`).join("")}
+    <p class="fest-src">자료: 한국관광공사 행사 정보${FESTIVALS_AT ? `(${Number(FESTIVALS_AT.slice(5, 7))}월 ${Number(FESTIVALS_AT.slice(8))}일 받음)` : ""}. 일정·장소가 바뀔 수 있으니 가기 전에 주최 측 안내를 확인해 주세요. 코스에는 넣지 않았어요.</p></div></details>`;
+}
 function detourOf(c) {
   const start = startPoint(), pts = c.stops.map((s) => s.place);
   const len = pts.reduce((sum, p, i) => sum + kmBetween(i ? pts[i - 1] : start, p), 0);
@@ -2614,6 +2698,7 @@ function renderResult() {
       <div class="chip-row">
         <details class="chip-box wx" id="weather" role="status" hidden><summary></summary><div class="chip-body"></div></details>
         ${notices.length ? `<details class="chip-box notice"><summary>${em(notices[0].icon)} ${early ? `<b class="wx-flag">${leftHM} 남아요</b> · ` : ""}확인할 점 ${notices.length}개</summary><div class="chip-body">${notices.map((n) => `<p class="${n.cls ?? "caution"}">${n.text}</p>`).join("")}</div></details>` : ""}
+        ${festivalChip(stops)}
       </div>
       ${state.skip.length ? `<p class="skipped">뺀 곳: ${state.skip.map((id) => esc(PLACES.find((p) => p.id === id).name)).join(", ")} <button class="link" id="unskip">다시 넣기</button></p>` : ""}
       </div><div class="r-map"><div class="map" id="map" role="region" aria-label="코스 지도"></div>${stops.length ? `<p class="map-legend" aria-hidden="true">${[...new Set([...[...stops.map((s) => s.move), ...(back ? [back] : [])].map(legKind), ...(stops.some((s) => s.move?.plan) || back?.plan ? ["walk"] : [])])].map((k) => `<span><b>${LEG_MARK[k]}</b> ${LEG_STYLE[k].label}</span>`).join("")}${stops.some((s) => s.move?.plan) || back?.plan ? `<span>🚏 정류장</span>` : ""}<span>· 곧은 선이라 실제 길과 달라요</span></p>` : ""}</div><div class="r-rest">
@@ -2684,6 +2769,9 @@ function renderResult() {
     applyEdit(i, order, stay, `.st[data-i="${i}"][data-d="${b.dataset.d}"]`, "edit_stay");
   }; });
   // 할 거리 고르기: 고른 할 거리의 시간으로 머무는 시간을 바꿔요 (규칙에 안 맞으면 이유를 알려 줘요)
+  // 축제 칩: 펼치거나 지도를 누르면 세어 봐요
+  screen.querySelector(".chip-box.fest")?.addEventListener("toggle", (e) => { if (e.target.open) track("festival_view", { region: REGION.id }); });
+  screen.querySelectorAll(".fest-map").forEach((a) => { a.onclick = () => track("festival_open", { region: REGION.id }); });
   screen.querySelectorAll(".act").forEach((b) => { b.onclick = () => {
     const i = Number(b.dataset.i), p = order[i], m = Number(b.dataset.m);
     if (m === stayOf(p)) return;

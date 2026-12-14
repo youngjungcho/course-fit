@@ -94,6 +94,21 @@ bash tools/osrm-setup.sh
   node tools/bus-stops.js all
   ```
 
+## 축제·행사 (결과 화면 "🎉 이날 근처 축제·행사")
+- 한국관광공사 TourAPI 행사정보로 지역마다 `regions/<지역 id>/festivals.js`를 만들어요. 열쇠는 `.env`의 `DATA_GO_KR_KEY`(공공데이터포털에서 "한국관광공사_국문 관광정보 서비스" 활용 신청).
+  ```bash
+  node tools/festivals.js          # 모든 지역
+  node tools/festivals.js aewol    # 한 지역만
+  ```
+- 오늘 이후에 끝나고 90일 안에 시작하는 행사 중, 그 지역 장소에서 5km 안인 것만 넣어요. 이름·기간·주소·위치만 담아요(사진·소개 글은 넣지 않아요).
+- 화면은 코스 장소에서 5km 안, 그날 열리는 행사를 가까운 순으로 3개까지 보여 줘요. 코스에 넣지는 않아요. 파일이 없는 지역은 칩이 안 나와요.
+- 주간 점검(`/weekly`) 때 다시 받아요. 받은 뒤에는 화면 버전(REGION_VERSION·VERSION)을 올려요.
+
+## 첫 화면 추천 코스 모음
+- `index.html`의 `EXAMPLES`(<추천 코스 시작> ~ <추천 코스 끝>)에서 상황별 조건(`q`)·제목만 사람이 정해요.
+- 코스(`stops`)·한 줄(`foot`)은 `node tools/examples.js`가 다가오는 토요일 기준으로 실제로 짜서 채워요. `bash tools/ci-check.sh`가 자동으로 돌려요.
+  바뀌면 index.html이 고쳐지니 버전을 올려요. 빈 코스가 나오면 "주의"가 떠요 → 조건을 바꿔요.
+
 ## 지역 안내원 (주간 점검)
 
 - 안내원: `.claude/agents/`의 제주(jeju-guide)·강릉(gangneung-guide)·부산(busan-guide). 규칙은 `tools/AGENT_RULES.md`.

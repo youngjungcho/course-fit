@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 echo "== 1. 장소 자료 검사"
 node tools/lint-places.js > /tmp/lint.txt || { cat /tmp/lint.txt; exit 1; }
 grep "■" /tmp/lint.txt
+echo "== 1-1. 첫 화면 추천 코스가 지금 규칙으로 짠 코스와 같은지 (다르면 새로 맞춰요)"
+node tools/examples.js
 echo "== 2. 화면 버전과 sw.js 버전이 같은지"
 a=$(grep -o 'REGION_VERSION = "[^"]*"' index.html | cut -d'"' -f2)
 b=$(grep -o 'const VERSION = "[^"]*"' sw.js | cut -d'"' -f2)
