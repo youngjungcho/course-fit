@@ -104,6 +104,17 @@ bash tools/osrm-setup.sh
 - 화면은 코스 장소에서 5km 안, 그날 열리는 행사를 가까운 순으로 3개까지 보여 줘요. 코스에 넣지는 않아요. 파일이 없는 지역은 칩이 안 나와요.
 - 주간 점검(`/weekly`) 때 다시 받아요. 받은 뒤에는 화면 버전(REGION_VERSION·VERSION)을 올려요.
 
+## 휠체어 정보 채우기 (stepFree)
+- 한국관광공사 무장애 여행정보로 "계단 없이 들어갈 수 있음"이 확인된 곳만 `stepFree: true`로 바꿔요(`null`인 곳만, `false`로는 안 바꿔요).
+  열쇠는 `.env`의 `DATA_GO_KR_KEY`(공공데이터포털에서 "한국관광공사_무장애 여행 정보" 활용 신청).
+  ```bash
+  node tools/barrier-free.js            # 보고서만 (reports/barrier-free/<날짜>.md)
+  node tools/barrier-free.js --apply    # 확인된 곳 반영 (note·sources에 출처를 더해요)
+  ```
+- 장소는 출처 칸의 "관광공사 국문 관광정보 API <번호>"로 먼저 찾고, 없으면 300m 안에서 이름이 같은 곳을 찾아요.
+- 출입로·이동 통로 안내에 경사로·단차 없음 같은 말이 있고 계단·단차 있음 같은 말이 없을 때만 true예요. 애매한 곳은 보고서 "사람이 볼 곳"에 적어요.
+- 반영한 뒤에는 `bash tools/ci-check.sh` → 화면 버전을 올려요. 휠체어 코스는 계단 없음이 확인된 곳이 15곳(식당 3곳) 넘는 지역에서만 열려요.
+
 ## 첫 화면 추천 코스 모음
 - `index.html`의 `EXAMPLES`(<추천 코스 시작> ~ <추천 코스 끝>)에서 상황별 조건(`q`)·제목만 사람이 정해요.
 - 코스(`stops`)·한 줄(`foot`)은 `node tools/examples.js`가 다가오는 토요일 기준으로 실제로 짜서 채워요. `bash tools/ci-check.sh`가 자동으로 돌려요.
